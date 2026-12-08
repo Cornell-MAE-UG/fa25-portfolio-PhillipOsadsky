@@ -12,14 +12,18 @@ As a part of the class MAE 3230 - Introductory Fluid Mechanics, my team and I di
 
 ## Teardown
 
-<video class="project-video project-video--portrait" controls playsinline preload="metadata" aria-label="FMD teardown video">
+<video class="project-video project-video--portrait"
+       style="width: 100%; max-width: 350px; height: auto; display: block; margin: 20px auto;"
+       controls playsinline preload="metadata"> aria-label="FMD teardown video">
   <source src="{{ '/assets/FMD%20Teardown%20Video.mp4' | relative_url }}" type="video/mp4">
   Your browser cannot play this video.
 </video>
 
 ## Analysis
 
-<video class="project-video project-video--landscape" controls playsinline preload="metadata" aria-label="Team BOMB weedwacker fluid-mechanical dissection video">
+<video class="project-video project-video--portrait"
+       style="width: 100%; max-width: 350px; height: auto; display: block; margin: 20px auto;"
+       controls playsinline preload="metadata">aria-label="Team BOMB weedwacker fluid-mechanical dissection video">
   <source src="{{ '/assets/Team%20BOMB,%20weedwacker%20Fluid%20Mechanical%20Dissection.mp4' | relative_url }}" type="video/mp4">
   Your browser cannot play this video.
 </video>
