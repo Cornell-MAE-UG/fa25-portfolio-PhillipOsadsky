@@ -8,7 +8,7 @@ wide: true
 
 ## Intro
 
-As a part of the class MAE 3230 - Introductory Fluid Mechanics, my team and I dissassembled and analyzed one fluid mechanical device. We were assigned a Weedwacker and below are our Teardown and Analysis of the Weedwacker and its fluid mechanical components.
+As a part of the class MAE 3230 - Introductory Fluid Mechanics, my team and I dissassembled and analyzed one fluid mechanical device. We were assigned a weedwhacker and below are our Teardown and Analysis of the Weedwacker and its fluid mechanical components.
 
 ## Teardown
 
@@ -26,6 +26,6 @@ As a part of the class MAE 3230 - Introductory Fluid Mechanics, my team and I di
 
 ## What was done
 
-My groupmates for this project were Ari Ben-Zvi, Aaron Grgurovic, Phillip Osadsky, and Findley Hartzell. Our division of work was as follows:
+My groupmates for this project were Ari Ben-Zvi, Aaron Grgurovic, Gabriel Anagnoson, and Findley Hartzell. Our division of work was as follows:
 For disassembly, Ari seperated most of the main assembly, Aaron removed the clutch, Phil removed the flywheel, and Findley and I disassembled the starter and the remainder of the assembly.
-For the analysis portion, Aaron, Ari, and Findley, anaylzed and did the calculations for the carburetor and flywheel portion of our dissection. While Phillip and I, were responsible for general analysis, the script, and the video bringing it all together. Our work examined the components and documented how the machine operates, with a focus on the fluid-mechanical principles involved in its function.
+For the analysis portion, Aaron, Ari, and Findley, anaylzed and did the calculations for the carburetor and flywheel portion of our dissection. While Gabe and I, were responsible for general analysis, the script, and the video bringing it all together. Our work examined the components and documented how the machine operates, with a focus on the fluid-mechanical principles involved in its function.
