@@ -1,93 +1,142 @@
+
 ---
 layout: default
 title: Phillip Osadsky - Curriculum Vitae
 permalink: /cv/
 ---
+
 ## Curriculum Vitae
 
-[Download my CV]({{ "/assets/Phillip Resume.pdf" | relative_url }}) in PDF format.
+[Download my Resume (PDF)]({{ "/assets/Phillip Resume.pdf" | relative_url }})
 
-
-**Email:** [pwo5@cornell.edu](mailto:pwo5@cornell.edu) | | | **Phone:** +603 416 3842
-
----
-
-#### Objective
-I am excited to work in a real hands on environment, along with being able to apply my engineering and problem solving skills into a professional environment and gain experience, all while making significant contributions to the company.
-
+**Email:** [pwo5@cornell.edu](mailto:pwo5@cornell.edu)  
+**Phone:** [(603) 416-3842](tel:+16034163842)  
+**Location:** Exeter, NH
 
 ---
 
-#### Education
-- **Cornell University**  
-  *Bachelor of Science in Mechanical Engineering*  
-  Graduation: May, 2028
+## Education
 
-- **Ramstein High School**  
-  *High School Diploma*  
-  *Valedictorian Class of 2024*
-  Graduation: May, 2024
+### Cornell University — College of Engineering
 
----
+*Ithaca, NY | Expected Graduation: May 2028*
 
-#### Skills
-- **Technical:** Matlab, Python, Fusion 360 CAD, Java, Machine Shop Certified
-- **Machines:** Laser Cutter, 3D Printer, CNC, Lathe, Mill, Drill Press, Band Saw
-- **Languages:** Slovak (Native), German (Advanced), Czech (Advanced)
-- **Interests:** Competitive chess, Mountaineering, Piano, Hockey, Clash of Clans, Pokemon
+**Bachelor of Science in Mechanical Engineering**  
+Dyson Business Minor for Engineers  
+**Major GPA:** 3.35/4.00
+
+**Relevant Coursework:** Mechanics of Materials, Fluid Mechanics, Thermodynamics, Dynamics, Mechanical Design
 
 ---
 
-#### Projects
-- **Open Design Project – Spotted Lanternfly Mitigation System**:  
-  - Led a 5-person engineering team through the full product development cycle to design a mechanical mitigation system reducing Spotted Lanternfly contamination during mechanized grape harvesting.
-  - Designed and fabricated prototypes using Fusion 360 CAD and McMaster Carr-built components, applying  systematic analysis to optimize insect displacement while preserving harvest and machine efficiency.
-  - Presented technical findings and prototype performance trade-offs to agricultural researchers, defending engineering decisions based on data analysis.
+## Engineering Experience
 
-- **Low Earth Orbit Satellite Systems and Telescope Researcher**:  
-  - Conducted a quantitative systems level analysis of how LEO satellite constellations impact ground based astronomical imaging performance. 
-  - Analyzed orbital deployment data, observation geometry, and detection rates to assess satellite visibility and interference mechanisms regarding ongoing Starlink constellation launches.
-  - Performed time series trend analysis and projections to estimate telescope disruption rates through 2030 under expanding constellation scenarios and generated data visualizations.
-  - Presented a 19 page technical research paper, translating complex orbital and statistical findings into actionable insights for mitigation strategies.
+### TransAstronautica Corporation
+
+**Mechanical Engineering Intern**  
+*May 2026 – August 2026*
+
+- Designed and produced 4 prototypes of a spacecraft deployment mechanism using SolidWorks and 1:1 scale 3D-printed tests to validate constraint, fastening, and deployment behavior.
+- Performed SolidWorks structural FEA on a deployed vs. stowed assembly under 5 kN loading, validating a drawbridge support linkage design that reduced stress in critical regions by 52%.
+- Designed a flight-representative deployment test apparatus using corrected hinge-axis inertia and counterweight sizing to validate the analytical model to within 4%.
+- Created an analysis procedure for stowed spacecraft modal response against 35 Hz Falcon 9 launch vibration criteria, finding a 3% margin and developing additional structural stiffening evaluation.
+- Performed materials qualification analysis that led to the choice of Vectran HT compared to Kevlar-49 after determining 5x lower creep, improving preload retention.
+- Evaluated 10 candidate materials across 7 spaceflight criteria, producing a ranked trade study that informed flight-hardware selection and supported a $23K Frangibolt procurement decision.
+
+### Spotted Lanternfly Mitigation System
+
+**Open Design Competition**  
+*January 2026 – April 2026*
+
+- Collaborated within a 5-person engineering team to manufacture and test an automated farm enclosure system reducing Spotted Lanternfly contamination during mechanized grape harvesting.
+- Designed and manufactured prototypes using Fusion 360 and McMaster-Carr sourced hardware, integrating motors, 3D-printed wheel slots, and a custom 80-20 aluminum frame.
+- Translated Fusion 360 designs into manufacturable hardware by defining component tolerances and fabrication constraints, enabling reliable fit and assembly during prototype testing.
+- Presented technical findings and prototype performance trade-offs to agricultural researchers, defending engineering decisions based on data analysis and earning consideration for next-stage full-scale integration.
+
+### Low Earth Orbit Satellite Systems and Telescope Research
+
+*August 2024 – December 2024*
+
+- Developed a data analysis script in Google Colab to combine Starlink deployment and Zwicky Transient Facility observation data, performing a thorough regression analysis.
+- Quantified a strong relationship between satellite count and affected telescope images (r = 0.8296, R² = 0.6882, p < 0.001), deriving a predictive regression model (y = 0.0732x + 1.348) for observational disruption.
+- Projected telescope-image contamination through 2030 using regression-based forecasting, estimating roughly a 3× increase in affected observations relative to the historical baseline.
+
+---
+
+## Athletics
+
+### Division I Cornell Varsity Swim and Dive
+
+*August 2024 – Present*
+
+- Devote 20+ hours per week to training and competitions while balancing full-time academics and club commitments.
+- Selected to compete at the Ivy League Championships at Princeton University.
+- Top 10 all-time performer at Cornell in breaststroke events: 200-yard breaststroke, 1:56.91.
+
+### Slovakia National Swim Team
+
+*September 2023 – Present*
+
+- National champion of Slovakia in the 200-meter breaststroke.
+- Represented Slovakia at the 2025 World University Games and 2023 World Junior Championships in Israel, contributing to placing top 15 as a country at both competitions.
 
 ---
 
-#### Work Experience
-- **Water Wonders Swim School**  
-  June, 2025 - July, 2025 
-  - Worked with kids of ages 4-12 at all different levels in the pool and helped them be comfortable in the water.
-  - Taught basic survival skills all the way to pre competitive swimming coaching.	
+## Leadership Experience
+
+### Leaders 2 Leaders Program
+
+*September 2025 – Present*
+
+- Selected by Cornell coaching staff for the Team Captain Development Program out of 30+ student-athletes and completed leadership and organizational workshops led by Cornell sports psychologists.
+
+### Cornell Astronomical Society
+
+*August 2024 – Present*
+
+- Engage in facilitating weekly public observatory hours by setting up telescopes and locating celestial bodies.
+
+### Red Key Honor Society
+
+*April 2026 – Present*
+
+- Volunteer biweekly in community service initiatives supporting the greater Ithaca community.
 
 ---
 
-#### Leadership Experience
-- **Leaders 2 Leaders Program**  
-   September 2025 - Present 
-  - Selected by Cornell coaching staff for Team Captain Development Program out of 30+ student athletes and completed leadership and organizational workshops led by Cornell sports psychologists.
-- **SSG Saar Max Ritter Swim Team**  
-  August 2023 - May, 2024
-  - Achieved professional working proficiency in German to lead a multinational team and coordinate with staff.
-  - Mentored younger swimmers by providing technical feedback during training and competitions.
+## Additional Experience
+
+### Water Wonders Swim School
+
+*June 2025 – July 2025*
+
+- Worked with children ages 4–12 at different swimming levels and helped them become comfortable in the water.
 
 ---
 
-#### Athletics
-- **Division 1 Cornell Varsity Swim and Dive**  
-   August 2024 - Present 
-  - Devote 20+ hours/week to training and competitions while balancing full-time academics & club commitments.
-  - Selected to compete at the Ivy League Championships at Princeton University.
-  - Top 10 all time performer at Cornell in breaststroke events: 200y breaststroke, 1:56.91 seconds.
-- **Slovakia National Swim Team**  
-  September 2023 - Present
-  - National champion of Slovakia in 2 swimming events.
-  - Represented Slovakia at the World University Games in Germany 2025 along with World Junior Championships in Israel 2023, contributed to placing top 15 as a country.	
+## Technical Skills
 
----
-#### Campus Involvement
-- **Cornell Astronomical Society**  
-   August 2024 - Present
-  - Learned how to set up and operate 10+ different telescopes ranging from small laser-based to the observatory.
-  - Engaged in facilitating and setting up for weekly public observatory open hours by putting together telescopes.
-  - Assisted in locating and locking specific celestial bodies on different kinds of telescopes for public viewing.
+**CAD & Engineering Analysis**
+- SolidWorks CAD and FEA
+- Fusion 360 CAD
+- ANSYS
+
+**Programming & Computational Tools**
+- MATLAB
+- Python
+- Java
+
+**Manufacturing**
+- 3D Printing
+- CNC
+- Lathe
+- Mill
+- Drill Press
+- Band Saw
+
+**Languages**
+- Slovak — Native
+- German — Advanced
+- Czech — Advanced
 
 ---
