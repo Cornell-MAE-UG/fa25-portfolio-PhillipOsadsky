@@ -2,7 +2,8 @@
 layout: project
 title: How to Train Your Spacecraft
 description: MAE 3260 final group project modeling nonlinear spacecraft attitude dynamics, transfer functions, stability, and PI/PID feedback control.
-image: /assets/images/mae3260-spacecraft/spacecraft-simulator.png
+image: /assets/images/mae3260-spacecraft/spacecraft-simulator-full.svg
+imagealt: MATLAB spacecraft simulator comparing open-loop, PI and PID responses
 wide: true
 permalink: /projects/SystemsFinalGroupWork/
 show_in_projects: true
@@ -20,7 +21,7 @@ show_in_projects: true
 .spacecraft-page .metric .big { display:block; font-size:1.55rem; font-weight:750; color:#111827; }
 .spacecraft-page .metric .label { display:block; margin-top:4px; font-size:.84rem; color:var(--sc-muted); }
 .spacecraft-page figure { margin:1.6rem auto 2rem; text-align:center; }
-.spacecraft-page figure img { width:100%; max-width:980px; height:auto; border-radius:14px; border:1px solid #e5e7eb; box-shadow:0 6px 20px rgba(20,30,50,.08); }
+.spacecraft-page figure img { width:100%; height:auto; }
 .spacecraft-page figcaption { max-width:900px; margin:.55rem auto 0; font-size:.9rem; color:var(--sc-muted); line-height:1.45; }
 .spacecraft-page .equation { max-width:920px; margin:.65rem auto; padding:11px 14px; border-left:4px solid var(--sc-accent); background:#f7f7f9; border-radius:0 8px 8px 0; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; overflow-x:auto; }
 .spacecraft-page .two-col { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
@@ -76,7 +77,7 @@ main.container:has(> .spacecraft-page) { width:100%; max-width:1000px; box-sizin
 .spacecraft-page .equation.split { white-space:normal; }
 .spacecraft-page .equation.split span { white-space:nowrap; }
 @media (max-width:580px) {
-  main.container:has(> .spacecraft-page) .project-image { float:none; display:block; margin:0 auto 1rem; width:100%; max-width:100%; height:auto; }
+
   .spacecraft-page .spacecraft-demo { padding:10px; }
   .spacecraft-page th, .spacecraft-page td { padding:8px; }
   .spacecraft-page .table-wrap table { font-size:.86rem; }
@@ -86,6 +87,23 @@ main.container:has(> .spacecraft-page) { width:100%; max-width:1000px; box-sizin
   .spacecraft-page .table-wrap[aria-label="Inertia configurations"] table { min-width:29rem; }
   .spacecraft-page .demo-controls select { font-size:.9rem; }
   .spacecraft-page .equation { padding:9px 6px; }
+}
+/* Use the complete figures embedded in the team report. */
+main.container:has(> .spacecraft-page) .project-image { width:38%; max-width:360px; height:auto; margin-top:0; }
+.spacecraft-page .model-pair { display:grid; grid-template-columns: 1fr 1.31fr; gap:1rem; align-items:center; }
+.spacecraft-page figure a { display:block; background:white; border-radius:12px; overflow:hidden; border:1px solid #d9dee7; }
+.spacecraft-page figure a img { display:block; max-width:100%; }
+.spacecraft-page .comparison span { display:block; overflow:hidden; }
+.spacecraft-page .comparison span + span { display:none; }
+.spacecraft-page .pole-plot { max-width:912px; }
+@media (max-width:760px) {
+  .spacecraft-page .model-pair { grid-template-columns:1fr; }
+  .spacecraft-page .comparison span + span { display:block; border-top:1px solid #d9dee7; }
+  .spacecraft-page .comparison span img { width:200%; max-width:none; }
+  .spacecraft-page .comparison span + span img { margin-left:-100%; }
+}
+@media (max-width:580px) {
+  main.container:has(> .spacecraft-page) .project-image { float:none; display:block; margin:0 auto 1rem; width:100%; max-width:100%; }
 }
 </style>
 
@@ -126,7 +144,10 @@ For my MAE 3260 final group project, I studied the rotational stability of a spi
 </div>
 
 <figure>
-  <a href="{{ '/assets/images/mae3260-spacecraft/spacecraft-system-model.png' | relative_url }}"><img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-system-model.png' | relative_url }}" alt="Sketch of the spacecraft’s body axes and the three nonlinear Euler equations"></a>
+  <div class="model-pair">
+    <a href="{{ '/assets/images/mae3260-spacecraft/spacecraft-body-axes-full.svg' | relative_url }}"><img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-body-axes-full.svg' | relative_url }}" alt="Spacecraft body axes and nominal spin about axis 3" width="1141" height="926" loading="lazy"></a>
+    <a href="{{ '/assets/images/mae3260-spacecraft/spacecraft-euler-equations-full.svg' | relative_url }}"><img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-euler-equations-full.svg' | relative_url }}" alt="Nonlinear Euler equations for the three body rates with control and disturbance torques" width="1603" height="994" loading="lazy"></a>
+  </div>
   <figcaption>The body axes and nonlinear Euler equations we used to model rotation. We linearized these equations about a spin of 1 rad/s on axis 3.</figcaption>
 </figure>
 
@@ -188,8 +209,11 @@ For my MAE 3260 final group project, I studied the rotational stability of a spi
 
 <p>This makes the physical difference between the two inertia configurations very clear. For maximum-axis rotation, ab = −0.2, so the coupled poles are imaginary and the perturbation remains bounded but does not decay. For intermediate-axis rotation, ab = 0.1111, producing a positive real pole at +0.3333 s⁻¹. That right-half-plane pole predicts exponential growth of a small rotational disturbance.</p>
 
-<figure>
-  <a href="{{ '/assets/images/mae3260-spacecraft/spacecraft-poles.png' | relative_url }}"><img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-poles.png' | relative_url }}" alt="Open-loop pole locations for maximum-axis and intermediate-axis spacecraft rotation"></a>
+<figure class="comparison pole-plot">
+  <a href="{{ '/assets/images/mae3260-spacecraft/spacecraft-poles-full.svg' | relative_url }}">
+    <span><img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-poles-full.svg' | relative_url }}" alt="Open-loop pole locations for maximum-axis and intermediate-axis spacecraft rotation" width="912" height="374" loading="lazy"></span>
+    <span aria-hidden="true"><img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-poles-full.svg' | relative_url }}" alt="" width="912" height="374" loading="lazy"></span>
+  </a>
   <figcaption>Open-loop pole comparison. Maximum-axis rotation is marginally stable, while the intermediate-axis configuration has a right-half-plane pole and is unstable.</figcaption>
 </figure>
 
@@ -211,8 +235,11 @@ For my MAE 3260 final group project, I studied the rotational stability of a spi
   </table>
 </div>
 
-<figure>
-  <a href="{{ '/assets/images/mae3260-spacecraft/spacecraft-time-response.png' | relative_url }}"><img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-time-response.png' | relative_url }}" alt="Angular velocity error versus time for open-loop, PI, and PID spacecraft models"></a>
+<figure class="comparison">
+  <a href="{{ '/assets/images/mae3260-spacecraft/spacecraft-time-response-full.svg' | relative_url }}">
+    <span><img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-time-response-full.svg' | relative_url }}" alt="Angular velocity error versus time for open-loop, PI, and PID spacecraft models" width="1036" height="266" loading="lazy"></span>
+    <span aria-hidden="true"><img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-time-response-full.svg' | relative_url }}" alt="" width="1036" height="266" loading="lazy"></span>
+  </a>
   <figcaption>Nonlinear time-domain comparison with an initial angular-velocity perturbation. The unstable intermediate-axis open-loop response grows, while both feedback controllers converge toward the commanded spin state.</figcaption>
 </figure>
 
@@ -247,7 +274,7 @@ For my MAE 3260 final group project, I studied the rotational stability of a spi
 <p>We built an interactive MATLAB simulator around the full nonlinear Euler equations. It lets the user change the principal moments of inertia, spin rate, PI/PID gains, initial error, and disturbance torque, then compares open-loop, PI, and PID behavior. The interface also animates the spacecraft orientation, plots angular-velocity error and control torque, displays local poles, and calculates controller-performance metrics.</p>
 
 <figure>
-  <a href="{{ '/assets/images/mae3260-spacecraft/spacecraft-simulator.png' | relative_url }}"><img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-simulator.png' | relative_url }}" alt="MATLAB spacecraft attitude simulator interface comparing open-loop, PI, and PID models"></a>
+  <a href="{{ '/assets/images/mae3260-spacecraft/spacecraft-simulator-full.svg' | relative_url }}"><img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-simulator-full.svg' | relative_url }}" alt="MATLAB simulator showing intermediate-axis rotation, the 5 s disturbance and all three controller responses" width="2048" height="1294" loading="lazy"></a>
   <figcaption>The MATLAB simulator compares three models simultaneously and exposes the parameters used in the stability and disturbance studies.</figcaption>
 </figure>
 
