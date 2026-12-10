@@ -2,7 +2,7 @@
 layout: project
 title: MAE 3270 - Indicating Torque Wrench Design
 description: Design, material selection, CAD modeling, and finite element analysis of a 600 in-lbf horizontally indicating torque wrench.
-image: /assets/images/mae3270/torque-wrench-final-cad.png
+image: /assets/images/torque-wrench-final-cad.png
 wide: true
 ---
 
@@ -99,7 +99,7 @@ The displacement changed by only about **0.07%**, showing that the displacement 
 The local maximum stress increased significantly as the mesh was refined. This showed that the stress concentration around the square drive was much more sensitive to the local mesh than the overall displacement.
 
 <figure style="text-align: center; margin: 30px auto;">
-  <img src="{{ '/assets/images/mae3270/baseline-stress.png' | relative_url }}"
+  <img src="{{ '/assets/images/baseline-stress.png' | relative_url }}"
        alt="Baseline torque wrench ANSYS normal stress contour"
        style="width: 100%; max-width: 900px; height: auto;">
   <figcaption>
@@ -176,7 +176,7 @@ The final design dimensions include:
 <!-- Replace the image below with your actual final CAD image -->
 
 <figure style="text-align: center; margin: 30px auto;">
-  <img src="{{ '/assets/images/mae3270/torque-wrench-final-cad.png' | relative_url }}"
+  <img src="{{ '/assets/images/torque-wrench-final-cad.png' | relative_url }}"
        alt="Final torque wrench CAD model"
        style="width: 100%; max-width: 950px; height: auto;">
   <figcaption>
@@ -187,7 +187,7 @@ The final design dimensions include:
 <!-- Dimensioned CAD image -->
 
 <figure style="text-align: center; margin: 30px auto;">
-  <img src="{{ '/assets/images/mae3270/torque-wrench-dimensions.png' | relative_url }}"
+  <img src="{{ '/assets/images/torque-wrench-dimensions.png' | relative_url }}"
        alt="Dimensioned final torque wrench CAD model"
        style="width: 100%; max-width: 950px; height: auto;">
   <figcaption>
@@ -198,7 +198,7 @@ The final design dimensions include:
 <!-- Close-up of drive and fillets -->
 
 <figure style="text-align: center; margin: 30px auto;">
-  <img src="{{ '/assets/images/mae3270/drive-fillet-closeup.png' | relative_url }}"
+  <img src="{{ '/assets/images/drive-fillet-closeup.png' | relative_url }}"
        alt="Close-up of the drive and fillet geometry"
        style="width: 100%; max-width: 700px; height: auto;">
   <figcaption>
@@ -272,7 +272,7 @@ Because of this:
 <!-- Boundary condition screenshot -->
 
 <figure style="text-align: center; margin: 30px auto;">
-  <img src="{{ '/assets/images/mae3270/final-boundary-conditions.png' | relative_url }}"
+  <img src="{{ '/assets/images/final-boundary-conditions.png' | relative_url }}"
        alt="ANSYS loading and boundary conditions"
        style="width: 100%; max-width: 950px; height: auto;">
   <figcaption>
@@ -305,7 +305,7 @@ which indicated that the local stress result was essentially mesh converged.
 <!-- Mesh image -->
 
 <figure style="text-align: center; margin: 30px auto;">
-  <img src="{{ '/assets/images/mae3270/final-mesh.png' | relative_url }}"
+  <img src="{{ '/assets/images/final-mesh.png' | relative_url }}"
        alt="Final refined ANSYS mesh"
        style="width: 100%; max-width: 850px; height: auto;">
   <figcaption>
@@ -343,7 +343,7 @@ This provides enough deformation for the wrench to function as an indicating tor
 <!-- Final deformation screenshot -->
 
 <figure style="text-align: center; margin: 30px auto;">
-  <img src="{{ '/assets/images/mae3270/final-deflection.png' | relative_url }}"
+  <img src="{{ '/assets/images/final-deflection.png' | relative_url }}"
        alt="Final ANSYS X-directional deformation"
        style="width: 100%; max-width: 950px; height: auto;">
   <figcaption>
@@ -354,7 +354,7 @@ This provides enough deformation for the wrench to function as an indicating tor
 <!-- Final stress screenshot -->
 
 <figure style="text-align: center; margin: 30px auto;">
-  <img src="{{ '/assets/images/mae3270/final-normal-stress.png' | relative_url }}"
+  <img src="{{ '/assets/images/final-normal-stress.png' | relative_url }}"
        alt="Final ANSYS normal stress result"
        style="width: 100%; max-width: 950px; height: auto;">
   <figcaption>
