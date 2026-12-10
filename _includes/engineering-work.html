@@ -1,0 +1,91 @@
+{% comment %}Keep the three featured projects first. New public projects follow automatically.{% endcomment %}
+{% assign featured = "SystemsFinalGroupWork,OpenDesignProject,MAE3270LastHW" | split: "," %}
+{% assign work = "" | split: "," %}
+{% for slug in featured %}
+  {% assign path = "/projects/" | append: slug | append: "/" %}
+  {% for item in site.projects %}
+    {% if item.url == path and item.show_in_projects != false %}
+      {% assign work = work | push: item %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% unless include.featured %}
+  {% assign catalog = site.projects | sort: "order" %}
+  {% for item in catalog %}
+    {% assign key = item.url | split: "/" | last %}
+    {% unless item.show_in_projects == false or featured contains key %}
+      {% assign work = work | push: item %}
+    {% endunless %}
+  {% endfor %}
+{% endunless %}
+<div class="work-grid">
+{% for item in work %}
+  {% assign picture = item.image %}
+  {% assign label = item.title %}
+  {% assign area = "Engineering" %}
+  {% assign summary = item.description %}
+  {% assign art = "diagram" %}
+  {% case item.url %}
+    {% when '/projects/SystemsFinalGroupWork/' %}
+      {% assign area = "Dynamics & controls" %}
+      {% assign art = "orbit" %}
+      {% assign summary = "Explore how PI and PID feedback stabilize a spinning spacecraft in an interactive simulator." %}
+    {% when '/projects/OpenDesignProject/' %}
+      {% assign area = "Design & fabrication" %}
+      {% assign label = "Lanternfly Mitigation System" %}
+      {% assign picture = "/assets/images/CAD1.png" %}
+      {% assign summary = "A retractable vineyard enclosure that our team took from a client pitch to a working prototype." %}
+    {% when '/projects/MAE3270LastHW/' %}
+      {% assign area = "Materials & FEA" %}
+      {% assign label = "Indicating Torque Wrench" %}
+      {% assign picture = "/assets/images/drive-fillet-closeup.png" %}
+      {% assign art = "photo" %}
+      {% assign summary = "How stress concentrations at the drive shaped my design for a 600 in-lbf torque wrench." %}
+    {% when '/projects/FluidMechanicalDissection/' %}
+      {% assign area = "Fluid mechanics" %}
+      {% assign label = "Weedwacker Teardown" %}
+      {% assign summary = "A video dissection of the carburetor, flywheel and airflow through a string trimmer." %}
+    {% when '/projects/thermofluidsystemanalysis/' %}
+      {% assign area = "Thermodynamics" %}
+      {% assign label = "Heat Exchanger Analysis" %}
+      {% assign art = "photo" %}
+      {% assign summary = "Comparing measured heat transfer in parallel-flow and counterflow configurations." %}
+    {% when '/projects/2025StaticsDesignProblem/' %}
+      {% assign area = "Statics & mechanics" %}
+      {% assign label = "Actuator Lift Design" %}
+      {% assign picture = "/assets/images/Deflection.png" %}
+      {% assign summary = "Sizing a lightweight beam to lift a 2,240 N load while limiting tip deflection to 28 mm." %}
+  {% endcase %}
+  <a class="work-card" href="{{ item.url | relative_url }}">
+    <div class="cover {{ art }}">
+    {% if art == 'orbit' %}
+      <svg viewBox="0 0 400 235" fill="none" aria-hidden="true">
+        <defs>
+          <pattern id="cells" width="13" height="13" patternUnits="userSpaceOnUse"><rect width="13" height="13" fill="#245477" stroke="#8ecde5" stroke-width="1"/></pattern>
+          <linearGradient id="metal"><stop stop-color="#89aabb"/><stop offset="1" stop-color="#e0f7ff"/></linearGradient>
+        </defs>
+        <g stroke="#83ddfa" opacity=".44" transform="rotate(-22 200 117)">
+          <ellipse cx="200" cy="117" rx="208" ry="65"/><ellipse cx="200" cy="117" rx="175" ry="85" stroke-dasharray="3 6"/>
+          <circle cx="408" cy="117" r="4" fill="white"/>
+        </g>
+        <g transform="translate(200 117) rotate(-19) skewX(9)" stroke-linejoin="round" stroke="#a3d7ec">
+          <path stroke-width="6" d="M-81 0H81"/>
+          <g fill="url(#cells)" stroke-width="2"><rect x="-156" y="-26" width="104" height="52"/><rect x="52" y="-26" width="104" height="52"/></g>
+          <path fill="url(#metal)" d="M-36-28H25V36H-36z"/><path fill="#507589" d="M25-28L43-44V18L25 36z"/>
+          <path fill="#f3fbff" d="M-36-28L-18-44H43L25-28z"/>
+          <path d="M-27-21H16V27H-27z" fill="#c99043" stroke="#ffe0a0"/>
+          <path d="M-19-20V26M-11-20V26M-3-20V26M5-20V26" stroke="#f8ce77"/>
+          <path d="M4-38V-64M-18 36V60" stroke-width="2"/><circle cx="4" cy="-65" r="3" fill="#83f6ee"/>
+        </g>
+      </svg>
+    {% else %}
+      <img src="{{ picture | relative_url }}" alt="" loading="lazy">
+    {% endif %}
+    </div>
+    <div class="card-copy"><span class="kicker">{{ area }}</span>
+      <h3>{{ label | escape }} <span aria-hidden="true">↗</span></h3>
+      <p>{{ summary | escape }}</p>
+    </div>
+  </a>
+{% endfor %}
+</div>
