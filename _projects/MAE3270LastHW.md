@@ -1,6 +1,6 @@
 ---
 layout: project
-title: Weedwacker - Fluid Mechanical Dissection
+title: MAE3270 Final HW
 description: Group Project as a part of MAE 3230 - Introductory Fluid Mechanics, dissassembling and analyzing a weedwacker's fluid mechanincal components.
 image: /assets/images/weedwacker.jpeg
 wide: true
