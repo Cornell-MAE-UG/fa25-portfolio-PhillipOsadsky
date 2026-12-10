@@ -18,7 +18,7 @@ permalink: /cv/
 
 ### Cornell University — College of Engineering
 
-*Ithaca, NY | Expected Graduation: May 2028*
+*Ithaca, NY · Expected graduation in May 2028*
 
 **Bachelor of Science in Mechanical Engineering**  
 Dyson Business Minor for Engineers  
