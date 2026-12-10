@@ -319,7 +319,7 @@ The complete standalone simulator is linked above.
   </div>
 </div>
 
-<script src="{{ '/assets/js/spacecraft-demo.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/spacecraft-demo.js' | relative_url }}?v=537faf4"></script>
 
 <h2>What I Learned</h2>
 
