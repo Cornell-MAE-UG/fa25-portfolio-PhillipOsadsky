@@ -1,4 +1,3 @@
-
 ---
 layout: default
 title: Phillip Osadsky - Curriculum Vitae
