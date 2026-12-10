@@ -1,7 +1,7 @@
 ---
 layout: project
 title: Heat Exchanger Analysis for MAE 2210
-description: Class Lab
+description: Comparing water temperature changes in parallel flow and counterflow using a two-pump heat exchanger.
 image: /assets/images/counterflow.png
 order: 2
 ---
@@ -71,15 +71,11 @@ order: 2
 }
 </style>
 
-## Overview
-
-For a project, we selected a real world instance of a device that we have learned about in our Thermodynamics course (MAE 2210), explained how it works in detail, and then discussed how its performance would change under change in design or operating conditions. The device that my partner and I chose to analyze was the heat exchanger.
-
-Heat exchangers are widely used in engineering systems to transfer thermal energy between fluids without mixing. A couple examples include radiators, power plants, and one of my personal favorites, spacecraft thermal control. Understanding how the process behind a heat exchanger performance is influenced by its design and the way it operates is very important for designing systems in the class. 
-
-In this project, we analyzed a specific heat exchanger shown in images below operated using two electric pumps and external thermal reservoirs. The objective was to experimentally compare parallel flow and counterflow configurations and evaluate their performance using mass, energy, and entropy balances.
-
----
+<div class="case-lead">
+  <div class="case-tag">MAE 2210 · Thermodynamics lab</div>
+  <p>My partner and I reversed the direction of one water stream in a heat exchanger. The cold water warmed by <strong>20.7 °C in counterflow</strong> and <strong>14.5 °C in parallel flow</strong>.</p>
+  <nav class="case-links" aria-label="Lab sections"><a href="#data">Compare readings ↓</a><a href="#analysis-and-calculations">See calculations ↓</a></nav>
+</div>
 
 ## Setup
 
@@ -123,13 +119,11 @@ There were several assumptions that we made in this process. The heat exchanger 
 * Negligible kinetic and potential energy changes 
 * No shaft work interaction 
 * Equal mass flow rates for hot and cold streams 
-* Heat loss to ambient air at the exchanger surface 
+* Heat exchange with ambient air at the exchanger surface
 
 These assumptions are reasonable given the low flow velocities, small elevation changes, and the experimental setup.
 
 ---
-
-## Equations to analyze:
 
 ## Governing Equations
 
@@ -141,24 +135,24 @@ These assumptions are reasonable given the low flow velocities, small elevation 
       m˙<sub>h,i</sub> = m˙<sub>h,e</sub> = m˙<sub>c,i</sub> = m˙<sub>c,e</sub> = m˙
     </span>
     <div style="font-size:0.9rem; color:#555; margin-top:0.3rem;">
-      Steady operation with no mixing
+      Steady flow in each circuit. We also assumed equal flow rates across circuits.
     </div>
   </div>
 
   <div style="background:#fafafa; border-left:4px solid #8b1e3f; padding:1rem 1.2rem; border-radius:10px;">
     <strong>Energy Balance</strong><br>
     <span style="font-size:1.05rem;">
-      Q˙<sub>lost</sub> = m˙c<sub>p</sub>((T<sub>c,e</sub> − T<sub>c,i</sub>) + (T<sub>h,e</sub> − T<sub>h,i</sub>))
+      Q˙<sub>in</sub> = m˙c<sub>p</sub>((T<sub>c,e</sub> − T<sub>c,i</sub>) + (T<sub>h,e</sub> − T<sub>h,i</sub>))
     </span>
     <div style="font-size:0.9rem; color:#555; margin-top:0.3rem;">
-      No work interaction, negligible KE/PE changes
+      Heat transfer is positive into the exchanger. We neglected work and changes in kinetic and potential energy.
     </div>
   </div>
 
   <div style="background:#fafafa; border-left:4px solid #8b1e3f; padding:1rem 1.2rem; border-radius:10px;">
     <strong>Entropy Balance</strong><br>
     <span style="font-size:1.05rem;">
-      S˙<sub>gen</sub> = m˙(c<sub>p</sub>ln(T<sub>c,e</sub>/T<sub>c,i</sub>) + c<sub>p</sub>ln(T<sub>h,e</sub>/T<sub>h,i</sub>)) − Q˙<sub>lost</sub>/T<sub>amb</sub>
+      S˙<sub>gen</sub> = m˙(c<sub>p</sub>ln(T<sub>c,e</sub>/T<sub>c,i</sub>) + c<sub>p</sub>ln(T<sub>h,e</sub>/T<sub>h,i</sub>)) − Q˙<sub>in</sub>/T<sub>amb</sub>
     </span>
     <div style="font-size:0.9rem; color:#555; margin-top:0.3rem;">
       Accounts for irreversibilities and heat loss
@@ -221,12 +215,12 @@ We considered changing and monitoring the effect of the operation of the exchang
 Written calculations using mass, energy, and entropy balances.
 </p>
 
-Our analysis and work is written out and shown in the picture above:
+### Why the outlet temperatures crossed
 
-With the values that we got, we are able to make a couple of conclusions on the heat exchanger that we worked with. First, we can safely conclude that the counterflow setup outperformed the parallel flow. Cold fluid reached a much higher outlet temperature in counterflow (25.7 degrees Celsius vs 20.5 degrees Celsius) while the hot fluid cooled more (to 18.8 degrees Celsius vs 23.8 degrees Celsius). This behavior aligns with the heat exchanger theory that counterflow allows a larger effective temperature difference along the exchanger length. The advantage of the counterflow is that the cold fluid can approach the hot inlet temperature more closely. We can also see that the parallel setup lost more net energy to the ambient, or the surrounding air, than the counterflow setup, making the counterflow setup more desirable yet again. This also explains why the hot stream leaves colder than the cold stream leaves; heat is lost in the exchanger itself. If heat were not lost, our counterflow setup would have violated the second law of thermodynamics, but since that cannot happen, we can conclude that the heat exchanger does in fact have heat loss and that this is a non adiabatic system. Both values of entropy calculated show that reversibility is not possible, which is what we would expect with this type of device. 
+In counterflow, the cold water left at **25.7 °C** and the hot water left at **18.8 °C**. Those outlets sit at opposite ends. At one end, the incoming 40 °C water heated the outgoing 25.7 °C stream. At the other end, the outgoing 18.8 °C water was still warmer than the incoming 5 °C stream. Heat flowed from hot to cold at both ends.
 
----
+### What the energy balance tells us
 
-## Conclusion and application
+With equal water flow rates and constant specific heat, we can compare temperature changes directly. In parallel flow the hot stream cooled by 16.2 °C while the cold stream gained 14.5 °C, a difference of **1.7 °C**. In counterflow that difference fell to **0.5 °C** (21.2 °C versus 20.7 °C).
 
-Our analysis can be applied to real world scenarios, where reducing entropy generation and heat loss improves efficiency, lowers operating costs, and enhances system reliability, which are considerations in engineering design. This project demonstrates how what we learn in our thermodynamics course can be applied to a real physical system. By combining experimental data with mass, energy, and entropy balances, we were able to show the advantages of counterflow heat exchanger operation.
+Those gaps are consistent with heat loss under our assumptions. To separate ambient losses from flow mismatch and sensor uncertainty, I would measure each mass flow rate independently and repeat both runs at matched inlet temperatures. For an application that needs a higher cold outlet temperature, I would start with counterflow based on these tests.
