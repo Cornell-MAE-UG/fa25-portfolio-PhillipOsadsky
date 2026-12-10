@@ -20,7 +20,7 @@ wide: true
 <h2 id="teardown">Removing the flywheel</h2>
 
 <div class="case-pair">
-  <video class="case-film portrait" id="stripdown" controls playsinline preload="metadata" width="360" height="640" aria-label="Team teardown of the Honda string trimmer">
+  <video class="case-film" style="max-width:310px;margin:auto;aspect-ratio:9/16" id="stripdown" controls playsinline preload="metadata" width="360" height="640" aria-label="Team teardown of the Honda string trimmer">
     <source src="{{ '/assets/FMD%20Teardown%20Video.mp4' | relative_url }}#t=0.5" type="video/mp4">
   </video>
   <div>
