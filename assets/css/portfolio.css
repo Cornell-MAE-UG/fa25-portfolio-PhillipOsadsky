@@ -1,4 +1,4 @@
-/* Shared portfolio shell. Long-form engineering work uses a light reading surface. */
+/* Shared portfolio shell. */
 :root {
   --night:#0a111b; --panel:#111d2a; --ice:#f3f7fe; --aqua:#64e6d2;
   --muted:#b2c2d3; --stroke:#293848; --ink:#15263a;
@@ -31,7 +31,7 @@ a:hover { color:white; }
 .end .site-width { gap:12px; flex-wrap:wrap; }
 .end a { color:var(--ice); }
 .end a:hover { color:var(--aqua); }
-.home-page,.work-page { background:radial-gradient(ellipse 55% 580px at 78% 240px,#11303e 0%,transparent 78%),var(--night); }
+.home-page,.work-page,.article-page,.cv-page { background:radial-gradient(ellipse 55% 580px at 78% 240px,#11303e 0%,transparent 78%),var(--night); }
 .intro-band { display:grid; grid-template-columns:1.58fr 1fr; align-items:center; padding:clamp(54px,5vw,84px) 0; position:relative; gap:3%; }
 .intro-copy { position:relative; z-index:1; }
 .kicker { font:600 .74rem/1.6 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--aqua); margin:0 0 1.15rem; }
@@ -78,13 +78,13 @@ a:hover { color:white; }
 .bio-grid dd { margin:0; color:var(--muted); }
 .bio-grid h2 { margin:0 0 20px; }
 /* Reading pages */
-.article-page,.cv-page { background:#eef3f7; color:var(--ink); }
-:is(.article-page,.cv-page) main.container { max-width:980px; background:white; border:1px solid #dce5ed; border-radius:18px; margin-top:38px; padding:clamp(24px,4vw,56px); font-size:1.06rem; line-height:1.75; display:flow-root; overflow-wrap:anywhere; }
+.article-page,.cv-page { color:#cfdeec; }
+:is(.article-page,.cv-page) main.container { max-width:980px; background:transparent; margin-top:12px; padding:clamp(24px,4vw,56px); font-size:1.06rem; line-height:1.75; display:flow-root; overflow-wrap:anywhere; }
 .article-page main.container:has(> .spacecraft-page) { max-width:1090px; }
-:is(.article-page,.cv-page) main a:not(.project-button) { color:#086769; }
+:is(.article-page,.cv-page) main a:not(.project-button) { color:var(--aqua); }
 :is(.article-page,.cv-page) main a:hover { text-decoration:underline; }
 .article-page main>h1,.cv-page main>h2:first-child { font-size:clamp(2rem,4vw,3.15rem); letter-spacing:-.05em; margin:0 0 28px; }
-.article-page main>h2,.cv-page main>h2:not(:first-child) { color:#12495a; font-size:1.65rem; margin:1.7em 0 .8em; }
+.article-page main>h2,.cv-page main>h2:not(:first-child) { color:var(--ice); font-size:1.65rem; margin:1.7em 0 .8em; }
 :is(.article-page,.cv-page) main h3 { font-size:1.25rem; margin:1.6em 0 .5em; }
 .cv-page main>h2+p+h3,.cv-page main>h2+h3 { margin-top:1em; }
 .cv-page main>h2:first-child+p a { display:inline-block; background:#0c444d; color:white; border-radius:9px; padding:10px 20px; text-decoration:none; }
@@ -100,8 +100,8 @@ a:hover { color:white; }
 .article-page main:not(:has(.spacecraft-page)) .project-image { float:right; max-width:min(35%,290px); height:auto; margin:0 0 18px 24px; }
 .article-page main :is(video,iframe) { max-width:100%; }
 .article-page main>table { display:block; overflow:auto; margin-bottom:1.6rem; font-size:.95rem; }
-.article-page main>table :is(th,td) { padding:.6rem .8rem; border:1px solid #dce5ed; }
-.article-page main>table th { background:#eef5f7; }
+.article-page main>table :is(th,td) { padding:.6rem .8rem; border:1px solid var(--stroke); }
+.article-page main>table th { background:#1b3041; }
 .article-page main .spacecraft-page .metric .big { font-size:clamp(1.2rem,2vw,1.5rem); }
 @media(max-width:1000px) {
   .work-grid { gap:16px; }
@@ -170,4 +170,40 @@ a:hover { color:white; }
   .mast,.end,.crumb,.back-arrow,.skip { display:none; }
   body,main.container { background:white !important; color:black !important; border:none !important; width:100% !important; padding:0 !important; }
   h2,h3 { break-after:avoid; }
+}
+
+/* Case studies share the home palette. Preserve original chart and CAD backgrounds. */
+#main :is(h1,h2,h3,h4,strong) { color:var(--ice); }
+#main :is(h2,h3,video,[id]) { scroll-margin-top:6rem; }
+.article-page #main :is(.data-card,.fact-box,.section-card,.milestone-card,.project-card,.metric,.callout,.spacecraft-demo,.demo-summary,.equation,.code-details summary,.table-wrap table,th,.total-row,.bom-table tr:nth-child(even),[style*="#fafafa"]) {
+  background:var(--panel) !important; border-color:var(--stroke) !important;
+}
+.article-page #main :is(th,.metric,.demo-summary,.total-row,.equation) { background:#192c3d !important; }
+.article-page #main :is(td,th,.table-wrap,.code-details) { border-color:var(--stroke); }
+#main :is(.caption,figcaption,[style*="#555"],.figure-caption) { color:var(--muted) !important; }
+#main .spacecraft-page { --sc-ink:#dbe8f5; --sc-muted:var(--muted); --sc-line:var(--stroke); --sc-accent:var(--aqua); }
+#main .spacecraft-page .metric .big,#main .spacecraft-page .project-card strong { color:var(--aqua); }
+#main .spacecraft-page .project-button { background:transparent; }
+#main .spacecraft-page :is(.project-button:hover,.demo-run) { background:var(--aqua); color:var(--night) !important; }
+#main .spacecraft-page select { color:var(--ice); background:var(--night); padding:.4rem; }
+#main :is(.milestone-card,a[style*="#fafafa"]):hover { border-color:var(--aqua) !important; }
+#main:has(.case-lead) > p:has(.project-image),#main:has(img[src*="radio-machine"]) > p:has(.project-image) { display:none; }
+.case-lead { margin:0 0 2rem; }
+.case-tag { font:600 .82rem var(--mono); text-transform:uppercase; letter-spacing:.09em; color:var(--aqua); margin-bottom:.85rem; }
+.case-lead p { font-size:clamp(1.1rem,2vw,1.29rem); line-height:1.55; }
+.case-links { display:flex; flex-wrap:wrap; gap:.65rem; margin:1.3rem 0; }
+#main .case-links :is(a,button) { display:inline-block; line-height:1.45; font-family:inherit; font-size:.94rem; font-weight:600; padding:.5rem .95rem; background:var(--panel); border:1px solid #365667; color:var(--aqua); border-radius:10px; text-decoration:none; }
+#main .case-links :is(a,button):hover { background:#17393f; border-color:var(--aqua); }
+.case-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.6rem; align-items:center; margin:1.5rem 0; }
+.case-figure { margin:1.5rem auto; max-width:800px; }
+.case-pair .case-figure { margin:0; }
+.case-figure img,.case-pair img,#main video.case-film { width:100%; display:block; border-radius:14px; height:auto; }
+.case-figure figcaption { margin-top:.55rem; font-size:.94rem; line-height:1.5; }
+#main video.case-film.portrait { max-width:310px; margin:auto; }
+#main > table { font-variant-numeric:tabular-nums; }
+#main > table :is(td,th) { min-width:6rem; overflow-wrap:normal; }
+#main > table tbody tr:nth-child(odd) { background:var(--panel); }
+@media(max-width:700px) {
+  .case-pair { grid-template-columns:1fr; }
+  #main > table :is(td,th) { padding:.5rem; min-width:0; }
 }
