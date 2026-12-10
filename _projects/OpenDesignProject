@@ -1,17 +1,20 @@
 ---
 layout: project
-title: Open Design Project
+title: Vineyard Lanternfly Mitigation System
 description: Spotted lanternfly mitigation system for vineyards
 technologies: Mechanical Design, Prototyping, CAD, Testing
 image: /assets/images/Lanternfly.png
 order: 1
 ---
 
-<h1>Open Design Project</h1>
+<div class="case-lead">
+  <div class="case-tag">Open design · Team lead · Five engineers</div>
+  <p>I led a team of five in building a retractable enclosure to protect grapevines from spotted lanternflies. Growers needed access to the vines, so we built a frame that could roll open along rails.</p>
+  <nav class="case-links" aria-label="Design highlights"><a href="{{ '/projects/open-design-project/functional-prototype/' | relative_url }}#tests">See prototype tests →</a><a href="{{ '/projects/open-design-project/client-report/' | relative_url }}">Read the client report →</a></nav>
+</div>
 
-<p>This project focuses on going through the process of designing a mechanical system to reduce the impact of spotted lanternflies (SLFs) on grapevine production.</p>
-
-<hr>
+<h2>What the prototype revealed</h2>
+<p>Our wooden linkage began to tilt under load and creaked at 264 g. Repeated cycles exposed two more issues, rail jams and loose fasteners. Those observations gave us three priorities for the next build. Stiffen the linkage, guide the wheels and secure the joints against vibration.</p>
 
 <h2>Milestones</h2>
 
@@ -33,9 +36,3 @@ order: 1
   </a>
 
 </div>
-
-<hr>
-
-<h2>Overview</h2>
-
-<p>This project progresses from an initial concept to a tested mechanical prototype. Each of these milestones builds on the previous work to improve the design and evaluate performance under tests and other conditions.</p>
