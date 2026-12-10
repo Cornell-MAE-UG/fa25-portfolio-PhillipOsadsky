@@ -52,12 +52,47 @@ show_in_projects: true
 @media (max-width:520px) {
   .spacecraft-page .project-grid, .spacecraft-page .metric-grid { grid-template-columns:1fr; }
 }
+/* The shared layout caps main at 600px. Only this project needs wider plots. */
+main.container:has(> .spacecraft-page) { width:100%; max-width:1000px; box-sizing:border-box; }
+.spacecraft-page { color:var(--sc-ink); line-height:1.6; overflow-wrap:anywhere; }
+.spacecraft-page h2 { clear:both; margin:2rem 0 .8rem; line-height:1.25; }
+.spacecraft-page h3 { margin:1.5rem 0 .6rem; line-height:1.3; }
+.spacecraft-page .project-grid { clear:both; }
+.spacecraft-page .table-wrap { overflow-x:auto; margin:1rem 0 1.4rem; }
+.spacecraft-page .table-wrap table { margin:0; background:white; overflow-wrap:normal; font-variant-numeric:tabular-nums; }
+.spacecraft-page .table-wrap th[scope=row] { background:#fafafb; font-weight:600; }
+.spacecraft-page .table-wrap td { white-space:nowrap; }
+.spacecraft-page .table-wrap:focus-visible { outline:2px solid var(--sc-accent); outline-offset:2px; }
+.spacecraft-page .references li { margin:.55rem 0; }
+.spacecraft-page .references a { color:var(--sc-accent); text-decoration:underline; }
+.spacecraft-page .code-details pre { padding:12px; overflow-x:auto; white-space:pre; }
+.spacecraft-page .code-details > div { padding-top:12px; }
+.spacecraft-page .chart-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); }
+.spacecraft-page canvas { min-width:0; display:block; box-sizing:border-box; }
+.spacecraft-page .demo-controls select { min-width:0; max-width:100%; font-size:1rem; padding:5px; }
+.spacecraft-page .demo-controls label { min-width:0; }
+.spacecraft-page .equation { white-space:nowrap; overflow-wrap:normal; font-size:clamp(.8rem,2.1vw,1rem); }
+.spacecraft-page .equation span { display:inline-block; margin-right:1em; }
+.spacecraft-page .equation.split { white-space:normal; }
+.spacecraft-page .equation.split span { white-space:nowrap; }
+@media (max-width:580px) {
+  main.container:has(> .spacecraft-page) .project-image { float:none; display:block; margin:0 auto 1rem; width:100%; max-width:100%; height:auto; }
+  .spacecraft-page .spacecraft-demo { padding:10px; }
+  .spacecraft-page th, .spacecraft-page td { padding:8px; }
+  .spacecraft-page .table-wrap table { font-size:.86rem; }
+  .spacecraft-page .table-wrap th:first-child { position:sticky; left:0; min-width:7rem; max-width:9rem; }
+  .spacecraft-page .table-wrap th:not(:first-child) { min-width:5rem; }
+  .spacecraft-page .table-wrap[aria-label="Disturbance results"] table { min-width:33rem; }
+  .spacecraft-page .table-wrap[aria-label="Inertia configurations"] table { min-width:29rem; }
+  .spacecraft-page .demo-controls select { font-size:.9rem; }
+  .spacecraft-page .equation { padding:9px 6px; }
+}
 </style>
 
 <div class="spacecraft-page">
 
 <p class="hero-note">
-For my MAE 3260 final group project, I studied the rotational stability of a spin-stabilized spacecraft and how feedback control changes its behavior. The project started with the nonlinear Euler rotational equations, then moved through linearization, transfer functions, pole analysis, and nonlinear MATLAB simulation. My individual focus was deriving the transfer functions, connecting pole locations to the time-domain response, and comparing the stable maximum-axis case with the unstable intermediate-axis case.
+For my MAE 3260 final group project, I studied the rotational stability of a spin-stabilized spacecraft and how feedback control changes its behavior. The project started with the nonlinear Euler rotational equations, then moved through linearization, transfer functions, pole analysis, and nonlinear MATLAB simulation. My individual focus was deriving the transfer functions, connecting pole locations to the time-domain response, and comparing the marginally stable maximum-axis case with the unstable intermediate-axis case.
 </p>
 
 <div class="project-grid">
@@ -74,43 +109,53 @@ For my MAE 3260 final group project, I studied the rotational stability of a spi
   <div class="metric"><span class="big">3 models</span><span class="label">open loop, PI, and PID compared in the simulator</span></div>
 </div>
 
-## Project Overview
+<h2>Project Overview</h2>
 
-The spacecraft was modeled as a rigid body rotating about three body-fixed principal axes with principal moments of inertia J₁, J₂, and J₃. Control torques and external disturbance torques act independently about each axis, while the nonlinear Euler equations introduce gyroscopic coupling between the rotational rates.
+<p>The spacecraft was modeled as a rigid body rotating about three body-fixed principal axes with principal moments of inertia J₁, J₂, and J₃. Control torques and external disturbance torques act independently about each axis, while the nonlinear Euler equations introduce gyroscopic coupling between the rotational rates.</p>
 
-We studied two inertia configurations while maintaining a nominal spin of ω₃,₀ = 1 rad/s:
+<p>We studied two inertia configurations while maintaining a nominal spin of ω₃,₀ = 1 rad/s:</p>
 
-| Configuration | \(J_1\) (kg·m²) | \(J_2\) (kg·m²) | \(J_3\) (kg·m²) | Open-loop behavior |
-|---|---:|---:|---:|---|
-| Maximum-axis rotation | 300 | 500 | 600 | Marginally stable |
-| Intermediate-axis rotation | 300 | 600 | 500 | Unstable |
+<div class="table-wrap" role="region" aria-label="Inertia configurations" tabindex="0">
+  <table aria-label="Inertia configurations">
+    <thead><tr><th scope="col">Configuration</th><th scope="col">J₁ (kg·m²)</th><th scope="col">J₂ (kg·m²)</th><th scope="col">J₃ (kg·m²)</th><th scope="col">Open-loop behavior</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Maximum-axis rotation</th><td>300</td><td>500</td><td>600</td><td>Marginally stable</td></tr>
+    <tr><th scope="row">Intermediate-axis rotation</th><td>300</td><td>600</td><td>500</td><td>Unstable</td></tr>
+    </tbody>
+  </table>
+</div>
 
 <figure>
-  <img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-system-model.png' | relative_url }}" alt="Spacecraft model, Euler rotational equations, and linearized state-space model">
-  <figcaption>Starting model: nonlinear Euler rotational dynamics and the linearized perturbation model about spin on the third principal axis.</figcaption>
+  <a href="{{ '/assets/images/mae3260-spacecraft/spacecraft-system-model.png' | relative_url }}"><img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-system-model.png' | relative_url }}" alt="Sketch of the spacecraft’s body axes and the three nonlinear Euler equations"></a>
+  <figcaption>The body axes and nonlinear Euler equations we used to model rotation. We linearized these equations about a spin of 1 rad/s on axis 3.</figcaption>
 </figure>
 
-The key linearized coupling terms are
+<p>We linearized the Euler equations about the nominal spin to get two coupling terms.</p>
 
-<div class="equation">a = [(J₂ − J₃)/J₁]ω₃,₀ &nbsp;&nbsp;&nbsp; b = [(J₃ − J₁)/J₂]ω₃,₀</div>
+<div class="equation split"><span>a = [(J₂ − J₃)/J₁]ω₃,₀</span> <span>b = [(J₃ − J₁)/J₂]ω₃,₀</span></div>
 
-so the first and second axes remain coupled while the third-axis perturbation behaves as an independent integrator.
+<p>In this linearization, axes 1 and 2 remain coupled. Axis 3 acts as an integrator, so a constant torque on that axis produces a ramp in angular velocity. Our controllers regulate angular velocity. The model assumes noiseless rate measurements and independent torques on all three axes.</p>
 
-## My Contribution
+<h2>My Contribution</h2>
 
-### 1. Transfer Functions
+<h3>1. Transfer Functions</h3>
 
-I converted the linearized state-space equations into transfer functions to show how a torque on one axis can create angular-velocity motion on another axis. The coupled first- and second-axis equations share the denominator s² − ab:
+<p>I converted the linearized state-space equations into transfer functions to show how a torque on one axis can create angular-velocity motion on another axis. With zero initial conditions, Ωᵢ(s) represents the Laplace transform of the rate perturbation on axis i. The coupled responses share the denominator s² − ab.</p>
 
-| Input-output pair | Open-loop transfer function |
-|---|---|
-| Ω₁/T₁ | s/[J₁(s²−ab)] |
-| Ω₁/T₂ | a/[J₂(s²−ab)] |
-| Ω₂/T₁ | b/[J₁(s²−ab)] |
-| Ω₂/T₂ | s/[J₂(s²−ab)] |
-| Ω₃/T₃ | 1/(J₃s) |
+<div class="table-wrap" role="region" aria-label="Torque-to-rate transfer functions" tabindex="0">
+  <table aria-label="Torque-to-rate transfer functions">
+    <thead><tr><th scope="col">Input-output pair</th><th scope="col">Open-loop transfer function</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Ω₁/T₁</th><td>s/[J₁(s²−ab)]</td></tr>
+    <tr><th scope="row">Ω₁/T₂</th><td>a/[J₂(s²−ab)]</td></tr>
+    <tr><th scope="row">Ω₂/T₁</th><td>b/[J₁(s²−ab)]</td></tr>
+    <tr><th scope="row">Ω₂/T₂</th><td>s/[J₂(s²−ab)]</td></tr>
+    <tr><th scope="row">Ω₃/T₃</th><td>1/(J₃s)</td></tr>
+    </tbody>
+  </table>
+</div>
 
-The off-diagonal terms are the important part: they show that the spacecraft is not three independent rotational systems. A torque about axis 1 can generate an angular-velocity response about axis 2, and vice versa.
+<p>The off-diagonal terms are the important part: they show that the spacecraft is not three independent rotational systems. A torque about axis 1 can generate an angular-velocity response about axis 2, and vice versa.</p>
 
 <details class="code-details">
 <summary>Numerical transfer functions for the two configurations</summary>
@@ -135,34 +180,39 @@ The off-diagonal terms are the important part: they show that the spacecraft is 
 </div>
 </details>
 
-### 2. Stability Analysis
+<h3>2. Stability Analysis</h3>
 
-The open-loop characteristic equation is
+<p>The open-loop characteristic equation is</p>
 
-<div class="equation">det(sI − A) = s(s² − ab) = 0 &nbsp;&nbsp; → &nbsp;&nbsp; s₁ = 0, &nbsp; s₂,₃ = ±√(ab)</div>
+<div class="equation split"><span>det(sI − A) = s(s² − ab) = 0</span> <span>→ s₁ = 0, &nbsp; s₂,₃ = ±√(ab)</span></div>
 
-This makes the physical difference between the two inertia configurations very clear. For maximum-axis rotation, ab = −0.2, so the coupled poles are imaginary and the perturbation remains bounded but does not decay. For intermediate-axis rotation, ab = 0.1111, producing a positive real pole at +0.3333 s⁻¹. That right-half-plane pole predicts exponential growth of a small rotational disturbance.
+<p>This makes the physical difference between the two inertia configurations very clear. For maximum-axis rotation, ab = −0.2, so the coupled poles are imaginary and the perturbation remains bounded but does not decay. For intermediate-axis rotation, ab = 0.1111, producing a positive real pole at +0.3333 s⁻¹. That right-half-plane pole predicts exponential growth of a small rotational disturbance.</p>
 
 <figure>
-  <img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-poles.png' | relative_url }}" alt="Open-loop pole locations for maximum-axis and intermediate-axis spacecraft rotation">
+  <a href="{{ '/assets/images/mae3260-spacecraft/spacecraft-poles.png' | relative_url }}"><img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-poles.png' | relative_url }}" alt="Open-loop pole locations for maximum-axis and intermediate-axis spacecraft rotation"></a>
   <figcaption>Open-loop pole comparison. Maximum-axis rotation is marginally stable, while the intermediate-axis configuration has a right-half-plane pole and is unstable.</figcaption>
 </figure>
 
-### 3. Time-Domain Response
+<h3>3. Time-Domain Response</h3>
 
-I then checked whether the nonlinear simulation matched the pole-based prediction. With external disturbance torque removed and an initial angular-velocity perturbation of 0.01 rad/s, the maximum-axis open-loop response stayed bounded and oscillatory. The intermediate-axis open-loop response grew rapidly, reaching about 2.01 rad/s error by the end of the 25 s simulation.
+<p>I then checked whether the nonlinear simulation matched the pole-based prediction. With external disturbance torque removed and an initial perturbation of [0.01, 0, 0.01] rad/s (norm ≈ 0.01414 rad/s), the maximum-axis open-loop response stayed bounded and oscillatory. The intermediate-axis open-loop response grew rapidly, reaching about 2.01 rad/s error by the end of the 25 s simulation.</p>
 
-Both PI and PID feedback drove the error toward zero in both inertia configurations:
+<p>Both PI and PID feedback drove the error toward zero in both inertia configurations:</p>
 
-| Initial-error test | PI | PID |
-|---|---:|---:|
-| Maximum-axis settling time | 7.04 s | 8.28 s |
-| Maximum-axis final error | 2.0×10⁻⁷ rad/s | 8.2×10⁻⁷ rad/s |
-| Intermediate-axis settling time | 6.68 s | 7.76 s |
-| Intermediate-axis final error | 6.9×10⁻⁸ rad/s | 2.0×10⁻⁷ rad/s |
+<div class="table-wrap" role="region" aria-label="Initial-error results" tabindex="0">
+  <table aria-label="Initial-error results">
+    <thead><tr><th scope="col">Initial-error test</th><th scope="col">PI</th><th scope="col">PID</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Maximum-axis settling time</th><td>7.04 s</td><td>8.28 s</td></tr>
+    <tr><th scope="row">Maximum-axis final error</th><td>2.0×10⁻⁷ rad/s</td><td>8.2×10⁻⁷ rad/s</td></tr>
+    <tr><th scope="row">Intermediate-axis settling time</th><td>6.68 s</td><td>7.76 s</td></tr>
+    <tr><th scope="row">Intermediate-axis final error</th><td>6.9×10⁻⁸ rad/s</td><td>2.0×10⁻⁷ rad/s</td></tr>
+    </tbody>
+  </table>
+</div>
 
 <figure>
-  <img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-time-response.png' | relative_url }}" alt="Angular velocity error versus time for open-loop, PI, and PID spacecraft models">
+  <a href="{{ '/assets/images/mae3260-spacecraft/spacecraft-time-response.png' | relative_url }}"><img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-time-response.png' | relative_url }}" alt="Angular velocity error versus time for open-loop, PI, and PID spacecraft models"></a>
   <figcaption>Nonlinear time-domain comparison with an initial angular-velocity perturbation. The unstable intermediate-axis open-loop response grows, while both feedback controllers converge toward the commanded spin state.</figcaption>
 </figure>
 
@@ -170,32 +220,40 @@ Both PI and PID feedback drove the error toward zero in both inertia configurati
 <strong>Connection between the math and the simulation:</strong> the pole analysis predicted the qualitative time response before the nonlinear solver was run. Imaginary-axis poles produced sustained motion in the maximum-axis case, while the positive real pole in the intermediate-axis case produced exponential growth. This was one of the most useful connections between the analytical and numerical parts of the project.
 </div>
 
-## Controller Design and Disturbance Rejection
+<h2>Controller Design and Disturbance Rejection</h2>
 
-This was a group project. Aaron developed the mathematical model and PI/PID controller design, while I focused on the transfer functions, stability, and time-domain analysis. The final controller gains were kₚ = 1.6, kᵢ = 0.64, and k_d = 0.5 for the PID case.
+<p>This was a group project. Aaron developed the mathematical model, designed the PI/PID controllers, and analyzed disturbance rejection, while I focused on the transfer functions, stability, and time-domain analysis. The final controller gains were k<sub>p</sub> = 1.6 s⁻¹, k<sub>i</sub> = 0.64 s⁻², and k<sub>d</sub> = 0.5 for the PID case.</p>
 
-To test disturbance rejection, a constant disturbance torque was introduced at t = 5 s. Both controllers stabilized both spacecraft configurations and drove the final angular-velocity error to approximately the 10⁻⁶–10⁻⁷ rad/s range.
+<p>To test disturbance rejection, we started with zero rate error and applied a constant 1 N·m torque to each axis at t = 5 s. Both controllers stabilized both spacecraft configurations and drove the final angular-velocity error to approximately the 10⁻⁶–10⁻⁷ rad/s range.</p>
 
-| Performance under constant disturbance | Max-axis PI | Max-axis PID | Intermediate PI | Intermediate PID |
-|---|---:|---:|---:|---:|
-| Settling time (s) | 11.36 | 12.60 | 8.64 | 10.84 |
-| Peak error (rad/s) | 0.0020 | 0.0019 | 0.0021 | 0.0020 |
-| Peak torque (N·m) | 2.1620 | 2.1031 | 2.2323 | 2.1601 |
-| RMS torque (N·m) | 1.6009 | 1.5963 | 1.6003 | 1.5956 |
+<div class="table-wrap" role="region" aria-label="Disturbance results" tabindex="0">
+  <table aria-label="Disturbance results">
+    <thead><tr><th scope="col">Performance under constant disturbance</th><th scope="col">Max-axis PI</th><th scope="col">Max-axis PID</th><th scope="col">Intermediate PI</th><th scope="col">Intermediate PID</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Settling time (s)</th><td>11.36</td><td>12.60</td><td>8.64</td><td>10.84</td></tr>
+    <tr><th scope="row">Peak error (rad/s)</th><td>0.0020</td><td>0.0019</td><td>0.0021</td><td>0.0020</td></tr>
+    <tr><th scope="row">Peak torque (N·m)</th><td>2.1620</td><td>2.1031</td><td>2.2323</td><td>2.1601</td></tr>
+    <tr><th scope="row">RMS torque (N·m)</th><td>1.6009</td><td>1.5963</td><td>1.6003</td><td>1.5956</td></tr>
+    </tbody>
+  </table>
+</div>
 
-For these selected gains, PI recovered more quickly, while PID slightly reduced peak error and control effort in some cases. The comparison made the control-design tradeoff visible rather than treating one controller as universally “better.”
+<p class="credit">The report lists 2.2323 N·m for both intermediate-axis controllers on page 8. Evaluating the MATLAB control law at 0.04 s intervals gives 2.2323 N·m for PI and 2.1601 N·m for PID.</p>
 
-## MATLAB Simulator
+<p>For these selected gains, PI recovered more quickly, while PID slightly reduced peak error and control effort in some cases. The comparison made the control-design tradeoff visible rather than treating one controller as universally “better.”</p>
 
-We built an interactive MATLAB simulator around the full nonlinear Euler equations. It lets the user change the principal moments of inertia, spin rate, PI/PID gains, initial error, and disturbance torque, then compares open-loop, PI, and PID behavior. The interface also animates the spacecraft orientation, plots angular-velocity error and control torque, displays local poles, and calculates controller-performance metrics.
+<h2>MATLAB Simulator</h2>
+
+<p>We built an interactive MATLAB simulator around the full nonlinear Euler equations. It lets the user change the principal moments of inertia, spin rate, PI/PID gains, initial error, and disturbance torque, then compares open-loop, PI, and PID behavior. The interface also animates the spacecraft orientation, plots angular-velocity error and control torque, displays local poles, and calculates controller-performance metrics.</p>
 
 <figure>
-  <img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-simulator.png' | relative_url }}" alt="MATLAB spacecraft attitude simulator interface comparing open-loop, PI, and PID models">
+  <a href="{{ '/assets/images/mae3260-spacecraft/spacecraft-simulator.png' | relative_url }}"><img src="{{ '/assets/images/mae3260-spacecraft/spacecraft-simulator.png' | relative_url }}" alt="MATLAB spacecraft attitude simulator interface comparing open-loop, PI, and PID models"></a>
   <figcaption>The MATLAB simulator compares three models simultaneously and exposes the parameters used in the stability and disturbance studies.</figcaption>
 </figure>
 
 <div class="button-row">
-  <a class="project-button" href="{{ '/assets/code/spacecraft_3D_simulator_light.m' | relative_url }}">View / Download MATLAB Source</a>
+  <a class="project-button" href="{{ '/assets/code/spacecraft_3D_simulator_light.m' | relative_url }}" download="spacecraft_3D_simulator_light.m">Download MATLAB Source</a>
+  <a class="project-button" href="https://github.com/Cornell-MAE-UG/fa25-portfolio-PhillipOsadsky/blob/main/assets/code/spacecraft_3D_simulator_light.m">View MATLAB on GitHub</a>
   <a class="project-button" href="{{ '/assets/files/MAE3260_Final_Group_Work_Report.pdf' | relative_url }}">Open Full Group Report</a>
 </div>
 
@@ -224,9 +282,9 @@ The complete standalone simulator is linked above.
 </div>
 </details>
 
-## Interactive Web Version
+<h2>Interactive Web Version</h2>
 
-The original simulator is a MATLAB desktop application, so it cannot run directly inside a static GitHub Pages site. The demo below is a lightweight browser recreation using the same nonlinear angular-velocity equations and the same controller gains. It is intended as an interactive portfolio visualization; the MATLAB file above remains the full project simulator.
+<p>The original simulator is a MATLAB desktop application, so it cannot run directly inside a static GitHub Pages site. The demo below is a lightweight browser recreation using the same nonlinear angular-velocity equations and the same controller gains. It is intended as an interactive portfolio visualization; the MATLAB file above remains the full project simulator.</p>
 
 <div class="spacecraft-demo" id="spacecraft-demo">
   <div class="demo-controls">
@@ -243,41 +301,44 @@ The original simulator is a MATLAB desktop application, so it cannot run directl
         <option value="both">Initial error + disturbance</option>
       </select>
     </label>
-    <label>Initial angular-velocity error
+    <label>Initial error on axes 1 and 3
       <span class="demo-value" id="sc-initial-value"></span>
       <input id="sc-initial" type="range" min="0" max="0.05" step="0.005" value="0.01">
     </label>
-    <label>Disturbance torque
+    <label>Disturbance per axis
       <span class="demo-value" id="sc-disturbance-value"></span>
       <input id="sc-disturbance" type="range" min="0" max="3" step="0.25" value="1">
     </label>
   </div>
   <button class="demo-run" id="sc-run" type="button">Run / Refresh Simulation</button>
-  <div class="demo-summary" id="sc-summary"></div>
+  <div class="demo-summary" id="sc-summary" role="status" aria-atomic="true"></div>
+  <p class="credit">Settling time starts at 0 s for initial error alone and at 5 s for either disturbance scenario. The rate error must stay within 2% of its peak from that point through 25 s, with a minimum tolerance of 10⁻⁸ rad/s. The log plot displays values below 10⁻¹⁰ rad/s at its lower edge.</p>
   <div class="chart-grid">
-    <canvas id="sc-error-chart" aria-label="Angular velocity error chart"></canvas>
-    <canvas id="sc-torque-chart" aria-label="Control torque chart"></canvas>
+    <canvas role="img" id="sc-error-chart" aria-label="Angular velocity error chart"></canvas>
+    <canvas role="img" id="sc-torque-chart" aria-label="Control torque chart"></canvas>
   </div>
 </div>
 
 <script src="{{ '/assets/js/spacecraft-demo.js' | relative_url }}"></script>
 
-## What I Learned
+<h2>What I Learned</h2>
 
-This project was a good example of why I like system dynamics: the same physical system can look very different depending on how it is represented. The nonlinear Euler equations showed the actual rotational coupling, the transfer functions made the input-output relationships explicit, the poles predicted stability, and the time-domain simulation showed what those poles meant physically.
+<p>This project was a good example of why I like system dynamics: the same physical system can look very different depending on how it is represented. The nonlinear Euler equations showed the actual rotational coupling, the transfer functions made the input-output relationships explicit, the poles predicted stability, and the time-domain simulation showed what those poles meant physically.</p>
 
-The biggest takeaway for me was the intermediate-axis case. A single positive real pole was enough to predict that a small perturbation would grow, and the nonlinear simulation reproduced that behavior directly. Adding feedback then moved the system from an unstable response to a converging one. Seeing the analytical and numerical models agree made the control-system concepts much more intuitive than treating each method separately.
+<p>The biggest takeaway for me was the intermediate-axis case. A single positive real pole was enough to predict that a small perturbation would grow, and the nonlinear simulation reproduced that behavior directly. Adding feedback then moved the system from an unstable response to a converging one. Seeing the analytical and numerical models agree made the control-system concepts much more intuitive than treating each method separately.</p>
 
-## References & Credits
+<h2>References &amp; Credits</h2>
 
 <div class="references">
+<ul>
 
-- R. Stengel, [“Spacecraft Attitude Control”](http://www.stengel.mycpanel.princeton.edu/MAE342Lecture12.pdf), Princeton University MAE 342 lecture.
-- M. Campbell, spacecraft dynamics examples / Problem #6, Cornell course material used as the starting model for the tumbling-spacecraft problem.
-- S. R. Starin, [“Attitude Determination and Control Systems”](https://ntrs.nasa.gov/citations/20110007876), NASA Technical Reports Server.
-- [“Attitude Control,” Wikipedia](https://en.wikipedia.org/wiki/Attitude_control), used as general spacecraft-attitude background.
-- Cornell MAE 4060 course material, used by the group as additional spacecraft dynamics background.
-- OpenAI ChatGPT was used as an implementation aid while developing parts of the MATLAB simulation and the browser presentation; the governing equations and reported project results were checked against the course model and group analysis.
+  <li>R. Stengel, <a href="http://www.stengel.mycpanel.princeton.edu/MAE342Lecture12.pdf">“Spacecraft Attitude Control”</a>, Princeton University MAE 342 lecture.</li>
+  <li>M. Campbell, spacecraft dynamics examples / Problem #6, Cornell course material used as the starting model for the tumbling-spacecraft problem.</li>
+  <li>S. R. Starin, <a href="https://ntrs.nasa.gov/citations/20110007876">“Attitude Determination and Control Systems”</a>, NASA Technical Reports Server.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Attitude_control">“Attitude Control,” Wikipedia</a>, used as general spacecraft-attitude background.</li>
+  <li>Cornell MAE 4060 course material, used by the group as additional spacecraft dynamics background.</li>
+  <li>OpenAI ChatGPT was used as an implementation aid while developing parts of the MATLAB simulation and the browser presentation; the governing equations and reported project results were checked against the course model and group analysis.</li>
+</ul>
 
 </div>
 
