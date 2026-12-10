@@ -15,8 +15,8 @@
 
   const colors = {
     open: '#1769aa',
-    pi: '#ef6c00',
-    pid: '#8d6e00'
+    pi: '#c45000',
+    pid: '#766000'
   };
 
   const labels = {
@@ -105,6 +105,7 @@
   }
 
   function rk4Step(state, t, J, controller, flags, disturbanceMag) {
+    // The 4.99–5.00 s interval uses the pre-step input at all four stages.
     const active = flags.disturbance && t >= 5;
 
     const k1 = rhs(state, J, controller, active, disturbanceMag);
@@ -113,7 +114,7 @@
       vecAdd(state, k1, dt / 2),
       J,
       controller,
-      flags.disturbance && (t + dt / 2) >= 5,
+      active,
       disturbanceMag
     );
 
@@ -121,7 +122,7 @@
       vecAdd(state, k2, dt / 2),
       J,
       controller,
-      flags.disturbance && (t + dt / 2) >= 5,
+      active,
       disturbanceMag
     );
 
@@ -129,7 +130,7 @@
       vecAdd(state, k3, dt),
       J,
       controller,
-      flags.disturbance && (t + dt) >= 5,
+      active,
       disturbanceMag
     );
 
@@ -190,7 +191,7 @@
         );
 
         times.push(t);
-        errors.push(Math.max(norm(error), 1e-10));
+        errors.push(norm(error));
         torques.push(norm(torque));
       }
 
@@ -207,7 +208,7 @@
     }
 
     const startTime =
-      flags.disturbance && !flags.initial ? 5 : 0;
+      flags.disturbance ? 5 : 0;
 
     const startIdx = times.findIndex(
       t => t >= startTime
@@ -244,12 +245,8 @@
 
   function fitCanvas(canvas, aspect = 2.0) {
     const dpr = window.devicePixelRatio || 1;
-    const width = Math.max(
-      320,
-      canvas.clientWidth || 700
-    );
-
-    const height = width / aspect;
+    const width = canvas.clientWidth || 700;
+    const height = Math.max(260, Math.round(width / aspect));
 
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
@@ -274,9 +271,9 @@
       fitCanvas(canvas, 1.95);
 
     const pad = {
-      left: 58,
+      left: 54,
       right: 18,
-      top: 26,
+      top: 60,
       bottom: 42
     };
 
@@ -302,7 +299,7 @@
     let yMax;
 
     if (type === 'error') {
-      yMin = 1e-8;
+      yMin = 1e-10;
       yMax = Math.max(1e-2, ...allValues);
       yMax = Math.pow(
         10,
@@ -360,7 +357,7 @@
 
     const yTicks =
       type === 'error'
-        ? [1e-8, 1e-6, 1e-4, 1e-2, 1]
+        ? [1e-10, 1e-8, 1e-6, 1e-4, 1e-2, 1, 10]
         : [
             0,
             yMax / 4,
@@ -400,6 +397,7 @@
     ctx.stroke();
 
     series.forEach(s => {
+      ctx.setLineDash(s.key === "pid" ? [6, 3] : []);
       ctx.strokeStyle = colors[s.key];
       ctx.lineWidth = 2.2;
       ctx.beginPath();
@@ -420,6 +418,7 @@
       ctx.stroke();
     });
 
+    ctx.setLineDash([]);
     ctx.fillStyle = '#111827';
     ctx.font =
       '600 13px system-ui, sans-serif';
@@ -428,10 +427,9 @@
 
     ctx.fillText(
       type === 'error'
-        ? 'Angular Velocity Error Norm'
-        : 'Control Torque Norm',
-      x0 + plotW / 2,
-      19
+        ? 'Rate error norm (rad/s, log)'
+        : 'Control torque norm (N·m)',
+      width / 2, 21, width - 10
     );
 
     ctx.font =
@@ -444,30 +442,15 @@
       y0 + 25
     );
 
-    ctx.save();
-
-    ctx.translate(
-      15,
-      pad.top + plotH / 2
-    );
-
-    ctx.rotate(-Math.PI / 2);
-    ctx.textAlign = 'center';
-
-    ctx.fillText(
-      type === 'error'
-        ? 'rad/s (log scale)'
-        : 'N·m',
-      0,
-      0
-    );
-
-    ctx.restore();
-
-    let lx = x0 + 10;
-    const ly = pad.top + 10;
+    // Reserve the legend row above the axes, including on narrow screens.
+    const gap = Math.min(18, width * 0.04);
+    const itemWidth = key => 24 + ctx.measureText(labels[key]).width;
+    const total = series.reduce((sum, s) => sum + itemWidth(s.key), 0);
+    let lx = (width - total - gap * (series.length - 1)) / 2;
+    const ly = 30;
 
     series.forEach(s => {
+      ctx.setLineDash(s.key === "pid" ? [6, 3] : []);
       ctx.strokeStyle = colors[s.key];
       ctx.lineWidth = 3;
 
@@ -488,7 +471,7 @@
         ly
       );
 
-      lx += 95;
+      lx += itemWidth(s.key) + gap;
     });
   }
 
@@ -506,6 +489,9 @@
   }
 
   function render() {
+    const flags = scenarioFlags();
+    initialEl.disabled = !flags.initial;
+    disturbanceEl.disabled = !flags.disturbance;
     initialOut.textContent =
       `${parseFloat(initialEl.value).toFixed(3)} rad/s`;
 
@@ -551,16 +537,22 @@
       s => s.key === 'pid'
     ).data;
 
+    const origin = flags.disturbance ? 't = 5 s' : 't = 0 s';
+    const metrics = data => Number.isFinite(data.settling)
+      ? data.settling.toFixed(2) + ' s'
+      : 'unsettled at 25 s';
+    const open = series[0].data;
+    errorCanvas.setAttribute('aria-label',
+      'Rate error norm in rad/s. Open-loop final error ' + fmt(open.finalError) +
+      ', PI ' + fmt(pi.finalError) + ', PID ' + fmt(pid.finalError) + '.');
+    torqueCanvas.setAttribute('aria-label',
+      'Peak torque in newton-metres. Open loop 0, PI ' +
+      pi.peakTorque.toFixed(4) + ', PID ' + pid.peakTorque.toFixed(4) + '.');
     summary.innerHTML = `
-      <strong>${configName} rotation:</strong> ${openBehavior}.
-      With the selected gains, PI settles in
-      <strong>${fmt(pi.settling, 2)} s</strong>
-      and PID in
-      <strong>${fmt(pid.settling, 2)} s</strong>.
-      Final error norms are
-      <strong>${fmt(pi.finalError)}</strong> rad/s (PI)
-      and
-      <strong>${fmt(pid.finalError)}</strong> rad/s (PID).
+      <strong>${configName} rotation</strong> · ${openBehavior}.<br>
+      Settling time from ${origin} · PI <strong>${metrics(pi)}</strong> · PID <strong>${metrics(pid)}</strong><br>
+      Final rate error (rad/s) · PI ${fmt(pi.finalError)} · PID ${fmt(pid.finalError)}<br>
+      Peak control torque (N·m) · PI ${pi.peakTorque.toFixed(4)} · PID ${pid.peakTorque.toFixed(4)}
     `;
   }
 
