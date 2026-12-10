@@ -1,56 +1,46 @@
 ---
 layout: default
 title: Phillip Osadsky
+description: Mechanical engineering at Cornell University. Explore Phillip Osadsky’s work in spacecraft dynamics, mechanical design, fabrication and testing.
 ---
 
-# Phillip Osadsky  
-**Mechanical Engineering at Cornell University**
-
----
-
-<div style="display:flex; align-items:center; gap:2rem; margin-top:1.5rem; flex-wrap:wrap;">
-
-  <img src="{{ 'assets/images/convert.webp' | relative_url }}"
-       alt="Profile Picture"
-       style="width:180px; border-radius:16px;">
-
-  <div style="max-width:500px;">
-    <p>
-      Mechanical Engineering student focused on designing and building real-world systems.  
-      Experience in mechanical design, prototyping, and engineering problem-solving through hands-on projects.
-    </p>
-
-    <p>
-      Currently pursuing a Business Minor for Engineers while competing as a Division I athlete on the Cornell Swimming and Diving team.
-    </p>
-
-    <div style="margin-top:1rem;">
-      <a href="{{ '/projects/' | relative_url }}" style="margin-right:1rem; font-weight:bold;">→ View Projects</a>
-      <a href="{{ '/cv/' | relative_url }}" style="font-weight:bold;">→ View CV</a>
+<section class="intro-band" aria-labelledby="name">
+  <div class="intro-copy">
+    <p class="kicker"><span class="signal"></span>Cornell University &nbsp; / &nbsp; Class of 2028</p>
+    <h1 id="name">Phillip Osadsky<span>.</span></h1>
+    <p class="discipline">Mechanical Engineering</p>
+    <p class="lead-copy">I design mechanisms, build prototypes and test how they perform. At TransAstronautica, I built four spacecraft deployment prototypes and used finite element analysis to reduce stress in a support linkage by 52%.</p>
+    <div class="actions">
+      <a class="action primary" href="{{ '/projects/' | relative_url }}">View projects <span aria-hidden="true">→</span></a>
+      <a class="action" href="{{ '/assets/Phillip Resume.pdf' | relative_url | escape }}">Résumé <span aria-hidden="true">↗</span></a>
     </div>
   </div>
+  <div class="portrait">
+    <div class="dial" aria-hidden="true"></div>
+    <img src="{{ '/assets/images/convert.webp' | relative_url }}" alt="Phillip Osadsky" fetchpriority="high">
+  </div>
+</section>
 
-</div>
+<section class="showcase" aria-labelledby="selected">
+  <div class="section-line">
+    <h2 id="selected">Selected projects</h2>
+    <a href="{{ '/projects/' | relative_url }}">All projects <span aria-hidden="true">↗</span></a>
+  </div>
+  {% include engineering-work.html featured=true %}
+</section>
 
----
-
-## Skills
-
-- Mechanical Design (CAD, prototyping)  
-- Machining (Lathe, Mill, Drill Press, Band Saw)  
-- Programming (MatLab, Java, Python)
-
----
-
-## Engineering Focus
-
-I am particularly interested in building systems that operate in a real enginering field, focusing on performance and desired outcome. I enjoy rapidly developing functional prototypes and refining them through testing and iteration along with analyzing systems, exhibited through various class projects.
-
----
-
-## Additional Involvement
-
-- Cornell Swimming and Diving (Division I Varsity Athlete)  
-- Cornell Astronomical Society  
-
----
+<section class="bio-grid" aria-label="Background">
+  <div>
+    <h2>Beyond engineering</h2>
+    <p>I compete for Cornell’s Division I swimming and diving team and the Slovak national swim team. I’m also pursuing a Dyson Business Minor for Engineers and helping visitors explore the night sky with the Cornell Astronomical Society.</p>
+    <a href="{{ '/cv/' | relative_url }}">Experience and education <span aria-hidden="true">→</span></a>
+  </div>
+  <div>
+    <h2>Technical skills</h2>
+    <dl>
+      <dt>Design</dt><dd>SolidWorks, Fusion 360, ANSYS</dd>
+      <dt>Fabrication</dt><dd>3D printing, CNC, lathe, mill, drill press, band saw</dd>
+      <dt>Programming</dt><dd>MATLAB, Python, Java</dd>
+    </dl>
+  </div>
+</section>
