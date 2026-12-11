@@ -9,10 +9,11 @@ description: Mechanical engineering at Cornell University. Explore Phillip Osads
     <p class="kicker"><span class="signal"></span>Cornell University &nbsp; / &nbsp; Class of 2028</p>
     <h1 id="name">Phillip Osadsky<span>.</span></h1>
     <p class="discipline">Mechanical Engineering</p>
-    <p class="lead-copy">I design mechanisms, build prototypes and test how they perform. At TransAstronautica, I built four spacecraft deployment prototypes and used finite element analysis to reduce stress in a support linkage by 52%.</p>
+    <p class="lead-copy">I like figuring out how things move, especially when a mechanism behaves differently on the bench than it did in CAD. At TransAstronautica, I got to work on that firsthand while building and testing spacecraft deployment mechanisms.</p>
     <div class="actions">
       <a class="action primary" href="{{ '/projects/' | relative_url }}">View projects <span aria-hidden="true">→</span></a>
       <a class="action" href="{{ '/assets/Phillip Resume.pdf' | relative_url | escape }}">Résumé <span aria-hidden="true">↗</span></a>
+      <a class="action" href="{{ '/cv/#engineering-experience' | relative_url }}">Experience</a>
     </div>
   </div>
   <div class="portrait">
