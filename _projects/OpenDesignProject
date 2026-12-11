@@ -1,7 +1,7 @@
 ---
 layout: project
 title: Vineyard Lanternfly Mitigation System
-description: Spotted lanternfly mitigation system for vineyards
+description: My mechanical design and prototyping work on a retractable vineyard enclosure, from the printed wheel mount to rail alignment tests.
 technologies: Mechanical Design, Prototyping, CAD, Testing
 image: /assets/images/Lanternfly.png
 order: 1
@@ -9,12 +9,36 @@ order: 1
 
 <div class="case-lead">
   <div class="case-tag">Open design · Team lead · Five engineers</div>
-  <p>I led a team of five in building a retractable enclosure to protect grapevines from spotted lanternflies. Growers needed access to the vines, so we built a frame that could roll open along rails.</p>
-  <nav class="case-links" aria-label="Design highlights"><a href="{{ '/projects/open-design-project/functional-prototype/' | relative_url }}#tests">See prototype tests →</a><a href="{{ '/projects/open-design-project/client-report/' | relative_url }}">Read the client report →</a></nav>
+  <p>I led a five-person team building a retractable mesh enclosure for vineyard rows. Growers needed to protect grapes from spotted lanternflies and still leave room for workers and harvesting equipment. Our scissor linkage let the mesh extend along a row and fold back for access.</p>
+  <nav class="case-links" aria-label="Design highlights">
+    <a href="#my-contributions">My contributions ↓</a>
+    <a href="{{ '/projects/open-design-project/functional-prototype/' | relative_url }}#tests">See prototype tests →</a>
+    <a href="{{ '/projects/open-design-project/client-report/' | relative_url }}">Read the client report →</a>
+  </nav>
 </div>
 
-<h2>What the prototype revealed</h2>
-<p>Our wooden linkage began to tilt under load and creaked at 264 g. Repeated cycles exposed two more issues, rail jams and loose fasteners. Those observations gave us three priorities for the next build. Stiffen the linkage, guide the wheels and secure the joints against vibration.</p>
+<h2 id="my-contributions">My contributions</h2>
+
+<h3>Designing the wheel mount</h3>
+<p>I worked on the moving end of the enclosure in Fusion 360. I helped design the 3D-printed mount that held the wheel and motor where the scissor linkage met the rail. I selected off-the-shelf framing and fasteners for the structure. The mount was worth making ourselves because its geometry set the wheel position relative to the rail.</p>
+
+<h3>Getting the carriage to run freely</h3>
+<p>I helped build the frame from 80/20 T-slot extrusion. We cut it to length on a bandsaw and assembled it with L-brackets. During assembly, I worked through the fit between the printed mount, wheel and rail. Too little clearance could make the wheel bind. Too much let the carriage turn slightly and jam. The slots let us adjust the bracket positions and check the fit on the assembled frame.</p>
+
+<div class="case-pair">
+  <figure class="case-figure">
+    <a href="{{ '/assets/images/9-29-31AM.png' | relative_url }}"><img loading="lazy" src="{{ '/assets/images/9-29-31AM.png' | relative_url }}" alt="CAD concept showing the wheels below the moving frame and the extended scissor linkage"></a>
+    <figcaption>Our CAD concept places the wheels beneath the moving frame. The mount had to keep them aligned as the linkage extended.</figcaption>
+  </figure>
+  <figure class="case-figure">
+    <a href="{{ '/assets/images/FunctionalPrototypeAssembly.png' | relative_url }}"><img loading="lazy" src="{{ '/assets/images/FunctionalPrototypeAssembly.png' | relative_url }}" alt="Three workshop photos of the team assembling the enclosure prototype"></a>
+    <figcaption>Our team assembling the prototype. We could check rail alignment with the linkage and carriage installed together.</figcaption>
+  </figure>
+</div>
+
+<h3>Using test results to plan the next build</h3>
+<p>I helped test the linkage under load and cycle the carriage through its travel. We measured about 6° of tilt at 88 g per side and 10° at 176 g per side. The wooden linkage creaked at 264 g per side. In the cycling tests, the carriage began jamming and four fasteners needed retightening by cycle ten.</p>
+<p>When we presented the results to our clients, we recommended stiffer linkage members and better fastener retention. The change I would make first is to add locating features for the rail brackets. That would give us a repeatable wheel position each time we assemble the frame and let us test whether misalignment caused the jams.</p>
 
 <h2>Milestones</h2>
 
