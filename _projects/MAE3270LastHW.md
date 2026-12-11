@@ -10,16 +10,41 @@ wide: true
   <div class="case-tag">MAE 3270 · Mechanical design · ANSYS</div>
   <p>An indicating wrench has to bend enough to read the torque. My challenge was to get at least an inch of travel while keeping stress down at the square drive.</p>
   <p>I changed the handle geometry and material, widened the head and blended the drive into it. The 7075-T6 design reached <strong>1.34 in of simulated travel</strong>. Fatigue at the drive remains the limiting check.</p>
-  <nav class="case-links" aria-label="Wrench study"><a href="#baseline">Steel baseline ↓</a><a href="#design">CAD and material ↓</a><a href="#results">Results and limits ↓</a></nav>
+  <nav class="case-links" aria-label="Wrench study"><a href="#baseline">Baseline calculations ↓</a><a href="#design">CAD and material ↓</a><a href="#results">Results and limits ↓</a></nav>
 </div>
 
-<h2 id="baseline">5.1 · Steel baseline</h2>
+<h2 id="baseline">Steel baseline</h2>
 
 I started with a non-ratcheting, 3/8 in square drive and a **600 in-lbf** torque target. The horizontal deflection of the handle serves as the indicator. For fully reversed loading, the design needs to withstand ±600 in-lbf for 100,000 cycles.
 
 ### Hand calculations
 
-The supplied M42 tool steel baseline has a 16 in load arm, 0.45 in in-plane width and 0.50 in thickness. The end force is 600/16 = **37.5 lbf**. With E = 32 Msi and I = bh³/12, the cantilever equations give the following nominal results.
+I modeled the M42 steel handle as a cantilever with a perpendicular end load. Its load arm <i>L</i> is 16 in. The rectangular section is 0.45 in deep in the bending direction (<i>h</i>) and 0.50 in thick (<i>b</i>). I used a steel modulus <i>E</i> of 32 million psi.
+
+<details class="wrench-math" open>
+<summary>From applied torque to indicator travel</summary>
+<dl>
+<dt>Handle force</dt>
+<dd><math aria-label="Force equals torque divided by arm length"><mi>F</mi><mo>=</mo><mfrac><mi>T</mi><mi>L</mi></mfrac></math><span>600 in·lbf / 16 in = <strong>37.5 lbf</strong></span></dd>
+<dt>Second moment of area</dt>
+<dd><math aria-label="Second moment of area equals b h cubed over twelve"><mi>I</mi><mo>=</mo><mfrac><mrow><mi>b</mi><msup><mi>h</mi><mn>3</mn></msup></mrow><mn>12</mn></mfrac></math><span>0.50 × 0.45³ / 12 = <strong>0.003797 in⁴</strong></span></dd>
+<dt>Root bending stress</dt>
+<dd><math aria-label="Nominal stress equals moment times outer fiber distance divided by second moment of area"><mi>σ</mi><mo>=</mo><mfrac><mrow><mi>M</mi><mi>c</mi></mrow><mi>I</mi></mfrac></math><span>With <i>M</i> = <i>FL</i> and <i>c</i> = <i>h</i>/2, (600 × 0.225) / 0.003797 ≈ 35,560 psi = <strong>35.56 ksi</strong>.</span></dd>
+<dt>Indicator travel</dt>
+<dd><math aria-label="Tip displacement equals force times arm length cubed over three E I"><mi>δ</mi><mo>=</mo><mfrac><mrow><mi>F</mi><msup><mi>L</mi><mn>3</mn></msup></mrow><mrow><mn>3</mn><mi>E</mi><mi>I</mi></mrow></mfrac></math><span>37.5 × 16³ / (3 × 32 × 10⁶ × 0.003797) ≈ <strong>0.421 in</strong></span></dd>
+</dl>
+</details>
+<style>
+.wrench-math { margin:1.2rem 0 1.8rem; padding:1rem 1.25rem; border:1px solid var(--stroke); border-radius:12px; background:var(--panel); }
+.wrench-math summary { color:var(--aqua); font-weight:650; cursor:pointer; }
+.wrench-math dl { margin:1rem 0 0; }
+.wrench-math dt { margin-top:.9rem; font-weight:650; }
+.wrench-math dd { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem 1.4rem; margin:.3rem 0 .85rem; }
+.wrench-math math { font-size:1.2rem; math-style:normal; }
+.wrench-math dd span { flex:1 1 270px; }
+</style>
+
+At fixed torque, substituting <i>F = T/L</i> into the travel equation gives <b>δ = TL²/(3EI)</b>. That explains why I explored a longer arm and a lower-modulus material. Both increase indicator travel, while the drive geometry still needs its own local stress check.
 
 | Baseline check | Calculation | Target |
 | --- | --- | --- |
@@ -50,7 +75,7 @@ I fixed the drive and applied the lateral force at the handle. The X reaction wa
 
 **Displacement comparison.** The refined displacement was 36.3% above the beam estimate. The head and drive can flex in the solid model, whereas the ideal beam has a perfectly fixed root. Halving element size changed displacement by just 0.07%. Both estimates still fell short of one inch.
 
-<h2 id="design">5.2 · Redesigning the load path</h2>
+<h2 id="design">Redesigning the load path</h2>
 
 I separated the two jobs of the wrench. A longer, more flexible handle provides the travel. A wider head and larger boss spread the load into the drive. I combined the separate bodies into one solid and enlarged the drive-root fillets.
 
