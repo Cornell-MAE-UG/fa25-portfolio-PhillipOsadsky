@@ -113,6 +113,12 @@ main.container:has(> .spacecraft-page) .project-image { width:38%; max-width:360
 For my MAE 3260 final group project, I studied the rotational stability of a spin-stabilized spacecraft and how feedback control changes its behavior. The project started with the nonlinear Euler rotational equations, then moved through linearization, transfer functions, pole analysis, and nonlinear MATLAB simulation. My individual focus was deriving the transfer functions, connecting pole locations to the time-domain response, and comparing the marginally stable maximum-axis case with the unstable intermediate-axis case.
 </p>
 
+<nav class="case-links" aria-label="Spacecraft project sections">
+  <a href="#flight-simulator">Run the simulator ↓</a>
+  <a href="#individual-work">My contribution ↓</a>
+  <a href="#matlab-files">Report and MATLAB source ↓</a>
+</nav>
+
 <div class="project-grid">
   <div class="project-card"><strong>System</strong><span>Three-axis rigid spacecraft with gyroscopic coupling</span></div>
   <div class="project-card"><strong>My role</strong><span>Transfer functions, stability analysis, and time-domain response</span></div>
@@ -157,7 +163,7 @@ For my MAE 3260 final group project, I studied the rotational stability of a spi
 
 <p>In this linearization, axes 1 and 2 remain coupled. Axis 3 acts as an integrator, so a constant torque on that axis produces a ramp in angular velocity. Our controllers regulate angular velocity. The model assumes noiseless rate measurements and independent torques on all three axes.</p>
 
-<h2>My Contribution</h2>
+<h2 id="individual-work">My Contribution</h2>
 
 <h3>1. Transfer Functions</h3>
 
@@ -269,7 +275,7 @@ For my MAE 3260 final group project, I studied the rotational stability of a spi
 
 <p>For these selected gains, PI recovered more quickly, while PID slightly reduced peak error and control effort in some cases. The comparison made the control-design tradeoff visible rather than treating one controller as universally “better.”</p>
 
-<h2>MATLAB Simulator</h2>
+<h2 id="matlab-files">MATLAB Simulator</h2>
 
 <p>We built an interactive MATLAB simulator around the full nonlinear Euler equations. It lets the user change the principal moments of inertia, spin rate, PI/PID gains, initial error, and disturbance torque, then compares open-loop, PI, and PID behavior. The interface also animates the spacecraft orientation, plots angular-velocity error and control torque, displays local poles, and calculates controller-performance metrics.</p>
 
@@ -309,7 +315,7 @@ The complete standalone simulator is linked above.
 </div>
 </details>
 
-<h2>Interactive Web Version</h2>
+<h2 id="flight-simulator">Interactive spacecraft simulator</h2>
 
 <p>The original simulator is a MATLAB desktop application, so it cannot run directly inside a static GitHub Pages site. The demo below is a lightweight browser recreation using the same nonlinear angular-velocity equations and the same controller gains. It is intended as an interactive portfolio visualization; the MATLAB file above remains the full project simulator.</p>
 
@@ -359,7 +365,7 @@ The complete standalone simulator is linked above.
 <div class="references">
 <ul>
 
-  <li>R. Stengel, <a href="http://www.stengel.mycpanel.princeton.edu/MAE342Lecture12.pdf">“Spacecraft Attitude Control”</a>, Princeton University MAE 342 lecture.</li>
+  <li>R. Stengel, “Spacecraft Attitude Control,” lecture 12, Princeton University MAE 342 lecture.</li>
   <li>M. Campbell, spacecraft dynamics examples / Problem #6, Cornell course material used as the starting model for the tumbling-spacecraft problem.</li>
   <li>S. R. Starin, <a href="https://ntrs.nasa.gov/citations/20110007876">“Attitude Determination and Control Systems”</a>, NASA Technical Reports Server.</li>
   <li><a href="https://en.wikipedia.org/wiki/Attitude_control">“Attitude Control,” Wikipedia</a>, used as general spacecraft-attitude background.</li>
