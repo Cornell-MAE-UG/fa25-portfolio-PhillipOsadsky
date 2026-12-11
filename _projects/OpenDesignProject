@@ -9,7 +9,7 @@ order: 1
 
 <div class="case-lead">
   <div class="case-tag">Open design · Team lead · Five engineers</div>
-  <p>I led a five-person team building a retractable mesh enclosure for vineyard rows. Growers needed to protect grapes from spotted lanternflies and still leave room for workers and harvesting equipment. Our scissor linkage let the mesh extend along a row and fold back for access.</p>
+  <p>I worked alongside a five-person team building a retractable mesh enclosure for vineyard rows. Growers needed to protect grapes from spotted lanternflies and still leave room for workers and harvesting equipment. Our scissor linkage let the mesh extend along a row and fold back for access.</p>
   <nav class="case-links" aria-label="Design highlights">
     <a href="#my-contributions">My contributions ↓</a>
     <a href="{{ '/projects/open-design-project/functional-prototype/' | relative_url }}#tests">See prototype tests →</a>
